@@ -1,0 +1,2502 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sasmitha Kariyawasam — Network Engineering &amp; Infrastructure Systems</title>
+    <meta name="description" content="Personal portfolio of Sasmitha Kariyawasam — Network Engineering Intern at Sri Lanka Telecom (SLT) and 3rd-year BSc (Hons) CSNE undergraduate at SLIIT.">
+
+    <!-- Google Fonts: Outfit (Editorial Display, 300-800) & Inter (Clean UI/Body, 300-600) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Font Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Outfit', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* =========================================================
+           1. DUAL THEME DESIGN TOKENS
+              - Dark Mode (Default): "Deep Sapphire Network"
+              - Light Mode: "Architectural Porcelain"
+        ========================================================== */
+        :root,
+        [data-theme="dark"] {
+            --bg-primary: #050A14;
+            --bg-surface: #0B1324;
+            --bg-glass: rgba(11, 19, 36, 0.72);
+            --bg-glass-strong: rgba(8, 15, 30, 0.90);
+            --bg-nav: rgba(5, 10, 20, 0.74);
+            --bg-band: rgba(8, 15, 30, 0.48);
+            --bg-pill: rgba(148, 163, 184, 0.09);
+            --ink-primary: #F1F5F9;
+            --ink-secondary: #CBD5E1;
+            --ink-muted: #94A3B8;
+            --border-subtle: rgba(148, 163, 184, 0.14);
+            --border-strong: rgba(148, 163, 184, 0.28);
+            --accent-sapphire: #38BDF8;
+            --accent-sapphire-deep: #0284C7;
+            --accent-amber: #F59E0B;
+            --accent-tint: rgba(56, 189, 248, 0.13);
+            --amber-tint: rgba(245, 158, 11, 0.14);
+            --shadow-glass: 0 24px 60px -24px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            --shadow-hover: 0 28px 72px -20px rgba(2, 6, 23, 0.85), 0 0 36px -12px rgba(56, 189, 248, 0.22);
+            --curtain-bg: rgba(5, 10, 20, 0.96);
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #F7F9FC;
+            --bg-surface: #FFFFFF;
+            --bg-glass: rgba(255, 255, 255, 0.80);
+            --bg-glass-strong: rgba(255, 255, 255, 0.94);
+            --bg-nav: rgba(247, 249, 252, 0.80);
+            --bg-band: rgba(255, 255, 255, 0.56);
+            --bg-pill: rgba(15, 23, 42, 0.05);
+            --ink-primary: #0F172A;
+            --ink-secondary: #334155;
+            --ink-muted: #475569;
+            --border-subtle: rgba(15, 23, 42, 0.085);
+            --border-strong: rgba(15, 23, 42, 0.18);
+            --accent-sapphire: #0284C7;
+            --accent-sapphire-deep: #0369A1;
+            --accent-amber: #D97706;
+            --accent-tint: rgba(2, 132, 199, 0.10);
+            --amber-tint: rgba(217, 119, 6, 0.10);
+            --shadow-glass: 0 18px 46px -22px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+            --shadow-hover: 0 26px 60px -20px rgba(15, 23, 42, 0.18), 0 0 30px -12px rgba(2, 132, 199, 0.16);
+            --curtain-bg: rgba(5, 10, 20, 0.96);
+        }
+
+        /* =========================================================
+           2. BASE LAYOUT & TYPOGRAPHY
+        ========================================================== */
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-primary);
+            color: var(--ink-primary);
+            overflow-x: clip;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--ink-primary);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow-x: clip;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            transition: background-color 0.45s ease, color 0.45s ease;
+        }
+
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        ::selection {
+            background-color: var(--accent-sapphire-deep);
+            color: #FFFFFF;
+        }
+
+        ::-webkit-scrollbar {
+            width: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-strong);
+            border-radius: 9999px;
+        }
+
+        /* =========================================================
+           3. LIVE 3D NETWORK TERRAIN & BOKEH CANVAS
+        ========================================================== */
+        #network-atmosphere-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .content-layer {
+            position: relative;
+            z-index: 10;
+        }
+
+        #scroll-progress-line {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2px;
+            width: 0%;
+            z-index: 95;
+            background: linear-gradient(90deg, var(--accent-sapphire-deep), var(--accent-sapphire), var(--accent-amber));
+            pointer-events: none;
+        }
+
+        /* =========================================================
+           4. CINEMATIC 0.9s FROSTED FIBER-LIGHT OPENING CURTAIN
+        ========================================================== */
+        #intro-curtain {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: radial-gradient(circle at 50% 45%, rgba(14, 34, 70, 0.94), var(--curtain-bg) 74%);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.5s ease;
+        }
+
+        #intro-curtain.is-dismissed {
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        @keyframes curtainTitleReveal {
+            0% { letter-spacing: 0.36em; opacity: 0; transform: translateY(10px); }
+            100% { letter-spacing: 0.14em; opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fiberProgressSweep {
+            0% { transform: scaleX(0); opacity: 0.45; }
+            100% { transform: scaleX(1); opacity: 1; }
+        }
+
+        .curtain-title {
+            animation: curtainTitleReveal 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .curtain-fiber-line {
+            transform-origin: left center;
+            animation: fiberProgressSweep 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            box-shadow: 0 0 18px rgba(56, 189, 248, 0.72), 0 0 6px rgba(245, 158, 11, 0.5);
+        }
+
+        /* =========================================================
+           5. GLASS SURFACES, NAVBAR & THEME PILL TOGGLE
+        ========================================================== */
+        .glass-card {
+            background: var(--bg-glass);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-glass);
+            transition: border-color 0.3s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, background-color 0.4s ease;
+        }
+
+        .glass-card-hover:hover {
+            border-color: var(--border-strong);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .nav-link {
+            position: relative;
+            color: var(--ink-muted);
+            transition: color 0.25s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.is-active {
+            color: var(--ink-primary);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -6px;
+            width: 4px;
+            height: 4px;
+            border-radius: 9999px;
+            background: var(--accent-sapphire);
+            transform: translateX(-50%) scale(0);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .nav-link.is-active::after {
+            transform: translateX(-50%) scale(1);
+        }
+
+        .theme-switch-pill {
+            position: relative;
+            width: 56px;
+            height: 30px;
+            border-radius: 9999px;
+            padding: 3px;
+            background: var(--bg-pill);
+            border: 1px solid var(--border-subtle);
+            display: inline-flex;
+            align-items: center;
+            cursor: pointer;
+            transition: border-color 0.25s ease, background-color 0.3s ease;
+        }
+
+        .theme-switch-pill:hover {
+            border-color: var(--border-strong);
+        }
+
+        .theme-switch-thumb {
+            width: 22px;
+            height: 22px;
+            border-radius: 9999px;
+            background: linear-gradient(135deg, var(--accent-sapphire-deep), var(--accent-sapphire));
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 10px rgba(2, 132, 199, 0.38);
+            transform: translateX(0);
+            transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease;
+        }
+
+        [data-theme="light"] .theme-switch-thumb {
+            transform: translateX(26px);
+            background: linear-gradient(135deg, #F59E0B, #D97706);
+            box-shadow: 0 2px 10px rgba(217, 119, 6, 0.34);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-sapphire-deep), var(--accent-sapphire));
+            color: #FFFFFF;
+            box-shadow: 0 12px 28px -10px rgba(2, 132, 199, 0.52);
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 18px 34px -10px rgba(56, 189, 248, 0.55);
+        }
+
+        .btn-secondary {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-strong);
+            color: var(--ink-primary);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background-color 0.25s ease;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent-sapphire);
+        }
+
+        /* =========================================================
+           6. HERO DISPLAY WORD MORPH & PORTRAIT FRAME
+        ========================================================== */
+        .hero-display-word {
+            font-size: clamp(3.1rem, 8.6vw, 7.6rem);
+            line-height: 0.94;
+            letter-spacing: -0.04em;
+        }
+
+        .hero-char {
+            display: inline-block;
+            transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease;
+            will-change: transform, opacity;
+        }
+
+        .hero-char.is-exiting {
+            transform: translateY(-28%) scale(0.96);
+            opacity: 0;
+        }
+
+        .hero-char.is-entering {
+            transform: translateY(34%) scale(0.96);
+            opacity: 0;
+        }
+
+        /* =========================================================
+           7. SCROLL-ILLUMINATED ABOUT ME NARRATIVE
+        ========================================================== */
+        .scroll-word {
+            display: inline-block;
+            opacity: 0.22;
+            margin-right: 0.25em;
+            transition: opacity 0.16s linear;
+            will-change: opacity;
+        }
+
+        /* =========================================================
+           8. MY WORK EXPANDABLE EDITORIAL CARDS
+        ========================================================== */
+        .work-exp-details {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .work-exp-card.is-expanded .work-exp-details {
+            grid-template-rows: 1fr;
+        }
+
+        .work-exp-details-inner {
+            overflow: hidden;
+        }
+
+        .work-exp-chevron {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .work-exp-card.is-expanded .work-exp-chevron {
+            transform: rotate(180deg);
+        }
+
+        /* =========================================================
+           9. MY PROJECTS: EDITORIAL GRID + 3D COVERFLOW + DRAWER
+        ========================================================== */
+        .project-card {
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.4s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent-sapphire);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .project-card-art svg {
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .project-card:hover .project-card-art svg {
+            transform: scale(1.05);
+        }
+
+        .coverflow-stage {
+            perspective: 1500px;
+            min-height: 430px;
+            touch-action: pan-y;
+        }
+
+        .coverflow-card {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: min(390px, 82vw);
+            height: 375px;
+            border-radius: 24px;
+            cursor: pointer;
+            transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.48s ease, filter 0.48s ease, border-color 0.35s ease, box-shadow 0.45s ease;
+            will-change: transform, filter, opacity;
+            user-select: none;
+        }
+
+        /* Slide-over Project Inspector Drawer */
+        #project-drawer-backdrop {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+        }
+
+        #project-drawer-backdrop.is-open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        #project-drawer-panel {
+            transform: translateX(100%);
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        #project-drawer-backdrop.is-open #project-drawer-panel {
+            transform: translateX(0);
+        }
+
+        /* =========================================================
+           10. CAPABILITIES: INTERACTIVE 3D FAN DECK
+        ========================================================== */
+        .fan-stage {
+            perspective: 1400px;
+            min-height: 410px;
+        }
+
+        .fan-card {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 265px;
+            height: 345px;
+            margin-left: -132.5px;
+            margin-top: -172.5px;
+            border-radius: 24px;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, border-color 0.35s ease, box-shadow 0.45s ease;
+            will-change: transform;
+        }
+
+        @media (max-width: 640px) {
+            .fan-stage {
+                min-height: 355px;
+            }
+            .fan-card {
+                width: 220px;
+                height: 300px;
+                margin-left: -110px;
+                margin-top: -150px;
+            }
+        }
+
+        /* =========================================================
+           11. CREDENTIALS INTERACTIVE ROWS
+        ========================================================== */
+        .cred-row {
+            transition: background-color 0.25s ease, border-color 0.25s ease, padding-left 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .cred-row:hover {
+            background: var(--bg-pill);
+        }
+
+        .cred-extra {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .cred-row.is-expanded .cred-extra {
+            grid-template-rows: 1fr;
+        }
+
+        .cred-extra-inner {
+            overflow: hidden;
+        }
+
+        /* =========================================================
+           12. CONTACT INPUTS, COLOSSAL FOOTER & REVEALS
+        ========================================================== */
+        .underline-input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--border-strong);
+            padding: 14px 0 12px;
+            color: var(--ink-primary);
+            font-size: 0.95rem;
+            transition: border-color 0.25s ease;
+        }
+
+        .underline-input:focus {
+            outline: none;
+            border-bottom-color: var(--accent-sapphire);
+        }
+
+        .underline-input::placeholder {
+            color: var(--ink-muted);
+            opacity: 0.72;
+        }
+
+        .colossal-footer-name {
+            font-size: clamp(3.4rem, 15.8vw, 17rem);
+            line-height: 0.86;
+            letter-spacing: -0.05em;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-d1 { transition-delay: 85ms; }
+        .reveal-d2 { transition-delay: 170ms; }
+
+        #toast-banner {
+            transform: translateY(130%);
+            opacity: 0;
+            transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+        }
+
+        #toast-banner.is-visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .reveal, .scroll-word {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
+            }
+            #intro-curtain {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =========================================================
+         LIVE 60FPS 3D NETWORK TERRAIN & BOKEH CONSTELLATION CANVAS
+    ========================================================== -->
+    <canvas id="network-atmosphere-canvas" aria-hidden="true"></canvas>
+
+    <!-- Subtle Top Scroll Progress Line -->
+    <div id="scroll-progress-line" aria-hidden="true"></div>
+
+    <!-- =========================================================
+         1. CINEMATIC 0.9s FROSTED FIBER-LIGHT OPENING CURTAIN
+    ========================================================== -->
+    <div id="intro-curtain" role="dialog" aria-label="Opening Portfolio">
+        <div class="w-full max-w-md px-8 text-center">
+            <div class="curtain-title font-display text-sm sm:text-base font-semibold uppercase text-slate-100">
+                SASMITHA.
+            </div>
+            <div class="mt-5 h-[2px] w-full rounded-full overflow-hidden bg-slate-800/80">
+                <div class="curtain-fiber-line h-full w-full bg-gradient-to-r from-sky-600 via-sky-300 to-amber-400"></div>
+            </div>
+            <div class="mt-4 flex items-center justify-between text-xs text-slate-400">
+                <span>Network Engineering &amp; Infrastructure</span>
+                <button id="curtain-skip" type="button" class="text-slate-300 hover:text-sky-300 transition-colors focus:outline-none">
+                    Skip &rarr;
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MAIN CONTENT LAYER ABOVE LIVE CANVAS
+    ========================================================== -->
+    <div class="content-layer">
+
+        <!-- =====================================================
+             2. FLOATING GLASS NAVBAR
+        ====================================================== -->
+        <header class="sticky top-0 z-50 px-4 sm:px-6 pt-4">
+            <div class="max-w-7xl mx-auto rounded-2xl px-4 sm:px-6 h-16 flex items-center justify-between gap-4 backdrop-blur-xl transition-colors duration-300" style="background: var(--bg-nav); border: 1px solid var(--border-subtle); box-shadow: var(--shadow-glass);">
+                <!-- Minimal Brand Wordmark -->
+                <a href="#top" class="font-display text-lg sm:text-xl font-bold tracking-tight flex items-center" style="color: var(--ink-primary);">
+                    <span>SASMITHA</span><span style="color: var(--accent-sapphire);">.</span>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-8 text-[13px] font-medium" aria-label="Primary Navigation">
+                    <a href="#about" class="nav-link" data-nav="about">About Me</a>
+                    <a href="#work" class="nav-link" data-nav="work">My Work</a>
+                    <a href="#projects" class="nav-link" data-nav="projects">My Projects</a>
+                    <a href="#capabilities" class="nav-link" data-nav="capabilities">Capabilities</a>
+                    <a href="#credentials" class="nav-link" data-nav="credentials">Credentials</a>
+                    <a href="#contact" class="nav-link" data-nav="contact">Contact</a>
+                </nav>
+
+                <!-- Right Controls: Animated Sun/Moon Pill Toggle + Mobile Menu -->
+                <div class="flex items-center gap-3">
+                    <button id="theme-toggle" type="button" class="theme-switch-pill" aria-label="Toggle Dark and Light Mode" title="Toggle Dark / Light Mode">
+                        <span class="theme-switch-thumb">
+                            <!-- Moon Icon (Dark Mode) -->
+                            <svg id="icon-moon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                            </svg>
+                            <!-- Sun Icon (Light Mode) -->
+                            <svg id="icon-sun" class="w-3.5 h-3.5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                            </svg>
+                        </span>
+                    </button>
+
+                    <button id="mobile-menu-toggle" type="button" class="lg:hidden p-2 rounded-xl border transition-colors" style="border-color: var(--border-subtle); color: var(--ink-primary);" aria-label="Toggle Navigation Menu" aria-expanded="false">
+                        <svg id="mobile-open-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 8h16M4 16h16"/>
+                        </svg>
+                        <svg id="mobile-close-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Drawer -->
+            <div id="mobile-drawer" class="hidden lg:hidden max-w-7xl mx-auto mt-2 rounded-2xl p-4 backdrop-blur-2xl" style="background: var(--bg-glass-strong); border: 1px solid var(--border-subtle); box-shadow: var(--shadow-glass);">
+                <nav class="flex flex-col space-y-1 text-sm font-medium">
+                    <a href="#about" class="mobile-link px-4 py-3 rounded-xl hover:bg-sky-500/10" style="color: var(--ink-primary);">About Me</a>
+                    <a href="#work" class="mobile-link px-4 py-3 rounded-xl hover:bg-sky-500/10" style="color: var(--ink-primary);">My Work</a>
+                    <a href="#projects" class="mobile-link px-4 py-3 rounded-xl hover:bg-sky-500/10" style="color: var(--ink-primary);">My Projects</a>
+                    <a href="#capabilities" class="mobile-link px-4 py-3 rounded-xl hover:bg-sky-500/10" style="color: var(--ink-primary);">Capabilities</a>
+                    <a href="#credentials" class="mobile-link px-4 py-3 rounded-xl hover:bg-sky-500/10" style="color: var(--ink-primary);">Credentials</a>
+                    <a href="#contact" class="mobile-link mt-2 text-center px-5 py-3 rounded-full btn-primary font-semibold">Contact</a>
+                </nav>
+            </div>
+        </header>
+
+        <main id="top">
+            <!-- =================================================
+                 3. CLEAN, OPEN HERO (NO BOTTOM STATS BAR)
+                    3D Network Terrain Mesh Breathes Underneath
+            ================================================== -->
+            <section class="relative min-h-[calc(100vh-5rem)] flex items-center px-4 sm:px-8 lg:px-12 py-14 sm:py-20">
+                <div class="max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                    <!-- Left Editorial Column -->
+                    <div class="lg:col-span-7 space-y-7">
+                        <!-- Interactive Subtle Word Switcher -->
+                        <div class="inline-flex items-center p-1 rounded-full backdrop-blur-md" style="background: var(--bg-glass); border: 1px solid var(--border-subtle);" role="tablist" aria-label="Switch Hero Display Word">
+                            <button type="button" data-hero-word="PORTFOLIO" class="hero-word-tab px-4 py-1.5 rounded-full text-xs font-medium tracking-wider transition-all" style="background: var(--accent-tint); color: var(--accent-sapphire);">
+                                PORTFOLIO
+                            </button>
+                            <button type="button" data-hero-word="ENGINEER" class="hero-word-tab px-4 py-1.5 rounded-full text-xs font-medium tracking-wider transition-all" style="color: var(--ink-muted);">
+                                ENGINEER
+                            </button>
+                            <button type="button" data-hero-word="NETWORK" class="hero-word-tab px-4 py-1.5 rounded-full text-xs font-medium tracking-wider transition-all" style="color: var(--ink-muted);">
+                                NETWORK
+                            </button>
+                        </div>
+
+                        <!-- Large Refined Editorial Display Headline -->
+                        <h1 id="hero-display-heading" class="hero-display-word font-display font-extrabold tracking-tight" style="color: var(--ink-primary);" aria-label="Sasmitha Kariyawasam Portfolio">
+                            PORTFOLIO
+                        </h1>
+
+                        <!-- Concise Tagline -->
+                        <p class="font-display text-xl sm:text-2xl lg:text-[1.65rem] font-normal leading-snug max-w-2xl" style="color: var(--ink-secondary);">
+                            Sasmitha Kariyawasam &mdash; Network Engineering &amp; Infrastructure Systems
+                        </p>
+
+                        <!-- Clean Primary CTA Buttons -->
+                        <div class="flex flex-wrap items-center gap-4 pt-2">
+                            <a href="#work" class="btn-primary inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-sm font-semibold">
+                                <span>Explore My Work</span>
+                                <span aria-hidden="true">&rarr;</span>
+                            </a>
+                            <a href="#projects" class="btn-secondary inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-sm font-medium">
+                                <span>View Projects</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Glassmorphic Portrait Frame (with Live Photo Upload) -->
+                    <div class="lg:col-span-5 flex justify-center lg:justify-end">
+                        <div id="hero-parallax-card" class="glass-card rounded-[32px] p-4 w-full max-w-[360px] transition-transform duration-200 ease-out">
+                            <div class="relative aspect-[4/4.8] rounded-[24px] overflow-hidden flex items-end justify-center" style="background: radial-gradient(circle at 30% 22%, rgba(56, 189, 248, 0.20), rgba(5, 10, 20, 0.92) 72%);">
+                                <!-- Default Minimalist Studio Silhouette -->
+                                <div id="hero-default-art" class="w-full h-full flex items-end justify-center relative">
+                                    <svg viewBox="0 0 360 430" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Editorial studio portrait frame for Sasmitha Kariyawasam">
+                                        <defs>
+                                            <linearGradient id="heroSilGrad" x1="15%" y1="0%" x2="85%" y2="100%">
+                                                <stop offset="0%" stop-color="#1E293B"/>
+                                                <stop offset="55%" stop-color="#0B1324"/>
+                                                <stop offset="100%" stop-color="#050A14"/>
+                                            </linearGradient>
+                                            <linearGradient id="heroRimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.9"/>
+                                                <stop offset="55%" stop-color="#0284C7" stop-opacity="0.3"/>
+                                                <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.72"/>
+                                            </linearGradient>
+                                        </defs>
+                                        <circle cx="180" cy="172" r="118" fill="none" stroke="rgba(148,163,184,0.14)" stroke-width="1"/>
+                                        <circle cx="180" cy="172" r="156" fill="none" stroke="rgba(56,189,248,0.12)" stroke-width="1" stroke-dasharray="4 6"/>
+                                        <path d="M56 430 C60 350 94 312 146 296 L154 258 C140 248 130 228 128 204 C122 200 120 190 123 180 C125 172 127 166 128 160 C125 128 140 94 172 86 C192 80 218 84 234 102 C248 118 252 142 246 168 C251 173 252 184 248 194 C246 200 242 205 238 208 C235 232 225 250 210 260 L218 296 C272 312 304 350 308 430 Z" fill="url(#heroSilGrad)" stroke="url(#heroRimGrad)" stroke-width="1.5"/>
+                                        <path d="M148 296 L180 342 L212 296" fill="none" stroke="rgba(241,245,249,0.16)" stroke-width="1.2"/>
+                                    </svg>
+                                </div>
+
+                                <!-- Live User Uploaded Portrait -->
+                                <img id="hero-uploaded-img" src="" alt="Sasmitha Kariyawasam Portrait" class="hidden w-full h-full object-cover object-top">
+
+                                <!-- Upload Your Photo & Reset Controls -->
+                                <div class="absolute bottom-4 right-4 left-4 flex items-center justify-between gap-2 z-20">
+                                    <label for="portrait-file-input" class="cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium backdrop-blur-xl transition-all hover:scale-[1.03]" style="background: rgba(5, 10, 20, 0.74); border: 1px solid rgba(148, 163, 184, 0.28); color: #F1F5F9;">
+                                        <svg class="w-3.5 h-3.5 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                        </svg>
+                                        <span>Upload Your Photo</span>
+                                    </label>
+                                    <button id="portrait-reset-btn" type="button" class="hidden w-8 h-8 rounded-full flex items-center justify-center text-sm backdrop-blur-xl transition-colors" style="background: rgba(5, 10, 20, 0.74); border: 1px solid rgba(148, 163, 184, 0.28); color: #CBD5E1;" aria-label="Reset uploaded photo" title="Reset Photo">
+                                        &times;
+                                    </button>
+                                    <input id="portrait-file-input" type="file" accept="image/*" class="hidden">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =================================================
+                 4. ABOUT ME SECTION
+                    Big Topic Heading + Intro Subtitle + Scroll-Illuminated Narrative
+            ================================================== -->
+            <section id="about" class="py-24 sm:py-32 px-4 sm:px-8 lg:px-12 border-t" style="border-color: var(--border-subtle);">
+                <div class="max-w-7xl mx-auto">
+                    <!-- Big Topic Heading + Concise 1-Sentence Subtitle -->
+                    <div class="max-w-3xl mb-14 sm:mb-16 reveal">
+                        <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.03em]" style="color: var(--ink-primary);">
+                            About Me
+                        </h2>
+                        <p class="text-base sm:text-lg mt-3 leading-relaxed" style="color: var(--ink-muted);">
+                            Who I am, how I approach network infrastructure, and what drives my work.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+                        <!-- Left: Clean Editorial Portrait/Profile Card (Synced with Photo Upload) -->
+                        <div class="lg:col-span-5 reveal">
+                            <div class="glass-card rounded-[28px] p-4 sm:p-5 space-y-5">
+                                <div class="relative aspect-[4/4.4] rounded-[22px] overflow-hidden flex items-end justify-center" style="background: radial-gradient(circle at 28% 20%, rgba(56, 189, 248, 0.18), rgba(5, 10, 20, 0.92) 74%);">
+                                    <!-- Default Abstract Dark Sapphire Portrait -->
+                                    <div id="about-default-art" class="w-full h-full flex items-end justify-center">
+                                        <svg viewBox="0 0 360 400" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Profile visual for Sasmitha Kariyawasam">
+                                            <defs>
+                                                <radialGradient id="aboutAmberOrb" cx="76%" cy="22%" r="36%">
+                                                    <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.34"/>
+                                                    <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+                                                </radialGradient>
+                                                <radialGradient id="aboutCyanOrb" cx="24%" cy="72%" r="44%">
+                                                    <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.34"/>
+                                                    <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+                                                </radialGradient>
+                                            </defs>
+                                            <rect width="360" height="400" fill="url(#aboutAmberOrb)"/>
+                                            <rect width="360" height="400" fill="url(#aboutCyanOrb)"/>
+                                            <circle cx="180" cy="170" r="112" fill="none" stroke="rgba(148,163,184,0.14)" stroke-width="1"/>
+                                            <path d="M62 400 C66 326 98 290 148 276 L156 240 C142 230 133 212 131 188 C126 184 124 174 127 164 C129 156 130 152 131 146 C129 116 142 86 174 78 C194 74 218 78 232 94 C246 110 250 134 244 156 C249 161 250 172 246 182 C244 188 240 193 236 196 C233 218 223 234 208 244 L216 276 C268 290 298 326 302 400 Z" fill="#071022" stroke="rgba(56, 189, 248, 0.45)" stroke-width="1.3"/>
+                                            <path d="M232 94 C246 110 250 134 244 156" fill="none" stroke="#F59E0B" stroke-opacity="0.62" stroke-width="1.5" stroke-linecap="round"/>
+                                        </svg>
+                                    </div>
+
+                                    <!-- Synced Uploaded Photo -->
+                                    <img id="about-uploaded-img" src="" alt="Sasmitha Kariyawasam" class="hidden w-full h-full object-cover object-top">
+                                </div>
+
+                                <!-- Quick Location & Focus Highlights -->
+                                <div class="px-2 pb-1 space-y-2.5">
+                                    <div class="flex items-center gap-2.5 text-sm font-medium" style="color: var(--ink-primary);">
+                                        <span class="w-2 h-2 rounded-full shrink-0" style="background: var(--accent-sapphire);"></span>
+                                        <span>Mathugama &amp; Colombo, Sri Lanka</span>
+                                    </div>
+                                    <div class="text-xs sm:text-sm leading-relaxed" style="color: var(--ink-muted);">
+                                        Enterprise Networking, Security &amp; Systems
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Scroll-Illuminated First-Person Narrative -->
+                        <div class="lg:col-span-7 space-y-8 reveal reveal-d1">
+                            <!-- Word-by-word scroll-illuminated statement -->
+                            <p id="about-illuminated-text" class="font-display text-2xl sm:text-3xl lg:text-[2.15rem] font-semibold tracking-[-0.02em] leading-[1.35]" style="color: var(--ink-primary);">
+                                I am Sasmitha Kariyawasam, a 3rd-year CSNE undergraduate at SLIIT and Network Engineering Intern at Sri Lanka Telecom (SLT), passionate about building resilient enterprise networks, securing multi-vendor infrastructure, and bridging networking with Linux, AI, and full-stack systems.
+                            </p>
+
+                            <!-- Grounded Supporting Narrative -->
+                            <div class="space-y-4 text-[15px] sm:text-base leading-[1.8]" style="color: var(--ink-secondary);">
+                                <p>
+                                    My engineering approach starts at the physical and transport layers—ensuring every switchport, VLAN trunk, routing table, and firewall rule is cleanly architected, verified, and built for uptime. Whether staging multi-vendor enterprise switches at SLT or troubleshooting regional branch connectivity in the field, I value clarity, documentation, and measurable reliability.
+                                </p>
+                                <p>
+                                    Alongside core network engineering, I enjoy extending infrastructure into software—writing concurrent C TCP monitoring services on Linux, training custom YOLOv8 computer vision pipelines, and building operational full-stack web dashboards that turn raw telemetry into clear, actionable insight.
+                                </p>
+                            </div>
+
+                            <!-- Clean Highlight Pills -->
+                            <div class="flex flex-wrap gap-2.5 pt-2">
+                                <span class="px-4 py-2 rounded-full text-xs font-medium glass-card" style="color: var(--ink-primary);">SLIIT · BSc (Hons) CSNE (3rd Year)</span>
+                                <span class="px-4 py-2 rounded-full text-xs font-medium glass-card" style="color: var(--ink-primary);">Sri Lanka Telecom · NPD IT Intern</span>
+                                <span class="px-4 py-2 rounded-full text-xs font-medium glass-card" style="color: var(--ink-primary);">FortiGate 7.6 &amp; NSE 3 Certified</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =================================================
+                 5. MY WORK SECTION (INTERNSHIP & WORK EXPERIENCE)
+            ================================================== -->
+            <section id="work" class="py-24 sm:py-32 px-4 sm:px-8 lg:px-12 border-t backdrop-blur-[4px]" style="border-color: var(--border-subtle); background: var(--bg-band);">
+                <div class="max-w-7xl mx-auto">
+                    <!-- Big Topic Heading + Concise 1-Sentence Subtitle -->
+                    <div class="max-w-3xl mb-14 sm:mb-16 reveal">
+                        <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.03em]" style="color: var(--ink-primary);">
+                            My Work
+                        </h2>
+                        <p class="text-base sm:text-lg mt-3 leading-relaxed" style="color: var(--ink-muted);">
+                            Hands-on enterprise network engineering experience, field infrastructure deployments, and technical roles.
+                        </p>
+                    </div>
+
+                    <!-- High-Craft Expandable Glass Editorial Experience Cards -->
+                    <div id="work-experience-list" class="space-y-6">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- =================================================
+                 6. MY PROJECTS SECTION
+                    Editorial Grid + Draggable 3D Coverflow + Inspector Drawer
+            ================================================== -->
+            <section id="projects" class="py-24 sm:py-32 px-4 sm:px-8 lg:px-12 border-t" style="border-color: var(--border-subtle);">
+                <div class="max-w-7xl mx-auto">
+                    <!-- Big Topic Heading + Concise 1-Sentence Subtitle -->
+                    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12 reveal">
+                        <div class="max-w-2xl">
+                            <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.03em]" style="color: var(--ink-primary);">
+                                My Projects
+                            </h2>
+                            <p class="text-base sm:text-lg mt-3 leading-relaxed" style="color: var(--ink-muted);">
+                                Selected enterprise network simulations, security dashboards, computer vision tools, and full-stack applications.
+                            </p>
+                        </div>
+
+                        <!-- View Mode Switcher: Editorial Grid / 3D Coverflow -->
+                        <div class="inline-flex items-center p-1.5 rounded-full glass-card self-start lg:self-auto" role="tablist" aria-label="Choose project view mode">
+                            <button type="button" id="view-grid-btn" class="px-4 py-2 rounded-full text-xs font-medium transition-all" style="background: var(--accent-sapphire-deep); color: #FFFFFF;">
+                                Editorial Grid
+                            </button>
+                            <button type="button" id="view-coverflow-btn" class="px-4 py-2 rounded-full text-xs font-medium transition-all" style="color: var(--ink-secondary);">
+                                3D Coverflow
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Category Filter Pills -->
+                    <div class="flex flex-wrap items-center gap-2 mb-12 reveal">
+                        <button type="button" data-project-filter="all" class="project-filter-btn px-4 py-2 rounded-full text-xs font-medium transition-all" style="background: var(--accent-tint); color: var(--accent-sapphire); border: 1px solid var(--accent-sapphire);">
+                            All (6)
+                        </button>
+                        <button type="button" data-project-filter="networking" class="project-filter-btn px-4 py-2 rounded-full text-xs font-medium transition-all glass-card" style="color: var(--ink-secondary);">
+                            Networking
+                        </button>
+                        <button type="button" data-project-filter="ai" class="project-filter-btn px-4 py-2 rounded-full text-xs font-medium transition-all glass-card" style="color: var(--ink-secondary);">
+                            AI &amp; Vision
+                        </button>
+                        <button type="button" data-project-filter="fullstack" class="project-filter-btn px-4 py-2 rounded-full text-xs font-medium transition-all glass-card" style="color: var(--ink-secondary);">
+                            Full-Stack
+                        </button>
+                    </div>
+
+                    <!-- MODE A: EDITORIAL GRID -->
+                    <div id="projects-grid-view" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 transition-opacity duration-200">
+                        <!-- Rendered dynamically via JS -->
+                    </div>
+
+                    <!-- MODE B: DRAGGABLE 3D COVERFLOW -->
+                    <div id="projects-coverflow-view" class="hidden">
+                        <div class="flex items-center justify-between mb-4">
+                            <span id="cf-counter" class="text-xs font-medium" style="color: var(--ink-muted);">01 / 06</span>
+                            <div class="flex items-center gap-2.5">
+                                <button id="cf-prev" type="button" class="w-10 h-10 rounded-full glass-card flex items-center justify-center hover:border-sky-400 transition-colors" style="color: var(--ink-primary);" aria-label="Previous Project">
+                                    &larr;
+                                </button>
+                                <button id="cf-next" type="button" class="w-10 h-10 rounded-full glass-card flex items-center justify-center hover:border-sky-400 transition-colors" style="color: var(--ink-primary);" aria-label="Next Project">
+                                    &rarr;
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="coverflow-stage" class="coverflow-stage relative w-full overflow-hidden rounded-3xl" tabindex="0" aria-label="3D Coverflow project showcase. Drag, click, or use arrow keys.">
+                            <!-- Rendered dynamically via JS -->
+                        </div>
+
+                        <p class="text-center text-xs mt-4" style="color: var(--ink-muted);">
+                            Drag, click any card to focus or inspect, or use &larr; / &rarr; arrow keys
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =================================================
+                 7. CAPABILITIES SECTION (INTERACTIVE 3D FAN DECK)
+            ================================================== -->
+            <section id="capabilities" class="py-24 sm:py-32 px-4 sm:px-8 lg:px-12 border-t backdrop-blur-[4px]" style="border-color: var(--border-subtle); background: var(--bg-band);">
+                <div class="max-w-7xl mx-auto">
+                    <!-- Big Topic Heading + Concise 1-Sentence Subtitle -->
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+                        <div class="max-w-2xl">
+                            <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.03em]" style="color: var(--ink-primary);">
+                                Capabilities
+                            </h2>
+                            <p class="text-base sm:text-lg mt-3 leading-relaxed" style="color: var(--ink-muted);">
+                                The networking protocols, multi-vendor hardware, Linux environments, and development stacks I work with.
+                            </p>
+                        </div>
+
+                        <!-- Fan Deck Prev / Next Cycle Controls -->
+                        <div class="flex items-center gap-2.5 self-start md:self-auto">
+                            <button id="fan-prev" type="button" class="w-10 h-10 rounded-full glass-card flex items-center justify-center hover:border-sky-400 transition-colors" style="color: var(--ink-primary);" aria-label="Previous Capability">
+                                &larr;
+                            </button>
+                            <button id="fan-next" type="button" class="w-10 h-10 rounded-full glass-card flex items-center justify-center hover:border-sky-400 transition-colors" style="color: var(--ink-primary);" aria-label="Next Capability">
+                                &rarr;
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 3D Symmetric Fan Deck Stage -->
+                    <div id="fan-deck-stage" class="fan-stage relative w-full overflow-visible my-4">
+                        <!-- 4 Core Discipline Cards Rendered via JS -->
+                    </div>
+
+                    <!-- Synchronized Active Discipline Detail Panel -->
+                    <div class="mt-8 max-w-3xl mx-auto glass-card rounded-3xl p-6 sm:p-7">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b" style="border-color: var(--border-subtle);">
+                            <h3 id="fan-detail-title" class="font-display text-xl sm:text-2xl font-bold" style="color: var(--ink-primary);">Enterprise Switching &amp; Routing</h3>
+                            <span id="fan-detail-badge" class="text-xs font-medium px-3.5 py-1 rounded-full self-start sm:self-auto" style="background: var(--accent-tint); color: var(--accent-sapphire);">Core Infrastructure</span>
+                        </div>
+                        <p id="fan-detail-desc" class="text-sm sm:text-[15px] leading-relaxed mt-4" style="color: var(--ink-secondary);"></p>
+                        <div id="fan-detail-tags" class="flex flex-wrap gap-2 mt-5"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =================================================
+                 8. CREDENTIALS SECTION
+            ================================================== -->
+            <section id="credentials" class="py-24 sm:py-32 px-4 sm:px-8 lg:px-12 border-t" style="border-color: var(--border-subtle);">
+                <div class="max-w-7xl mx-auto">
+                    <!-- Big Topic Heading + Concise 1-Sentence Subtitle -->
+                    <div class="max-w-3xl mb-14 reveal">
+                        <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.03em]" style="color: var(--ink-primary);">
+                            Credentials
+                        </h2>
+                        <p class="text-base sm:text-lg mt-3 leading-relaxed" style="color: var(--ink-muted);">
+                            Industry certifications, university degree progress, and specialized technical training.
+                        </p>
+                    </div>
+
+                    <!-- Clean Editorial Interactive Rows -->
+                    <div id="credentials-list" class="border-t border-b divide-y reveal" style="border-color: var(--border-subtle);">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- =================================================
+                 9. CONTACT SECTION & COLOSSAL EDITORIAL FOOTER
+            ================================================== -->
+            <section id="contact" class="pt-24 sm:pt-32 pb-12 px-4 sm:px-8 lg:px-12 border-t backdrop-blur-[4px]" style="border-color: var(--border-subtle); background: var(--bg-band);">
+                <div class="max-w-7xl mx-auto">
+                    <!-- Big Topic Heading + Concise 1-Sentence Subtitle -->
+                    <div class="max-w-3xl mb-14 reveal">
+                        <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.03em]" style="color: var(--ink-primary);">
+                            Contact
+                        </h2>
+                        <p class="text-base sm:text-lg mt-3 leading-relaxed" style="color: var(--ink-muted);">
+                            Available for network engineering, infrastructure, and DevOps opportunities.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+                        <!-- Left Column: Direct Links & Click-to-Copy Email -->
+                        <div class="lg:col-span-5 space-y-7 reveal">
+                            <div class="glass-card rounded-[28px] p-7 sm:p-8 space-y-6">
+                                <div>
+                                    <div class="text-xs font-medium uppercase tracking-wider" style="color: var(--ink-muted);">Direct Email</div>
+                                    <button id="copy-email-btn" type="button" class="group mt-2 inline-flex flex-wrap items-center gap-3 text-left" aria-label="Copy email address">
+                                        <span class="font-display text-lg sm:text-xl font-semibold border-b pb-0.5 transition-colors group-hover:border-sky-400" style="color: var(--ink-primary); border-color: var(--border-strong);">
+                                            sasmithasupul03@gmail.com
+                                        </span>
+                                        <span class="text-xs font-medium px-3 py-1 rounded-full" style="background: var(--accent-tint); color: var(--accent-sapphire);">
+                                            Copy
+                                        </span>
+                                    </button>
+                                </div>
+
+                                <div class="pt-5 border-t space-y-3" style="border-color: var(--border-subtle);">
+                                    <div class="text-xs font-medium uppercase tracking-wider" style="color: var(--ink-muted);">Profiles</div>
+                                    <div class="flex flex-wrap gap-3">
+                                        <a href="https://github.com/sasmithasupul03-creator" target="_blank" rel="noopener noreferrer" class="btn-secondary inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium">
+                                            <span>GitHub</span>
+                                            <span style="color: var(--accent-sapphire);">&nearr;</span>
+                                        </a>
+                                        <a href="https://www.fiverr.com/sasmitha_tech" target="_blank" rel="noopener noreferrer" class="btn-secondary inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium">
+                                            <span>Fiverr (sasmitha_tech)</span>
+                                            <span style="color: var(--accent-amber);">&nearr;</span>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div class="pt-5 border-t flex items-center gap-2.5 text-sm" style="border-color: var(--border-subtle); color: var(--ink-secondary);">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                    <span>Mathugama &amp; Colombo, Sri Lanka</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Minimalist Interactive Message Form -->
+                        <div class="lg:col-span-7 reveal reveal-d1">
+                            <form id="contact-form" class="glass-card rounded-[28px] p-7 sm:p-10 space-y-7" novalidate>
+                                <div>
+                                    <label for="cf-name" class="block text-xs font-medium uppercase tracking-wider" style="color: var(--ink-muted);">Your Name</label>
+                                    <input id="cf-name" type="text" required placeholder="Full name" class="underline-input">
+                                </div>
+
+                                <div>
+                                    <label for="cf-email" class="block text-xs font-medium uppercase tracking-wider" style="color: var(--ink-muted);">Email Address</label>
+                                    <input id="cf-email" type="email" required placeholder="you@company.com" class="underline-input">
+                                </div>
+
+                                <div>
+                                    <label for="cf-message" class="block text-xs font-medium uppercase tracking-wider" style="color: var(--ink-muted);">Message</label>
+                                    <textarea id="cf-message" rows="3" required placeholder="Tell me about the role, network architecture challenge, or project..." class="underline-input resize-none"></textarea>
+                                </div>
+
+                                <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                    <span class="text-xs" style="color: var(--ink-muted);">Typically responds within 24 hours</span>
+                                    <button type="submit" class="btn-primary inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full text-sm font-semibold">
+                                        <span>Send Message</span>
+                                        <span aria-hidden="true">&rarr;</span>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Colossal Minimal Editorial Footer -->
+                    <footer class="mt-24 sm:mt-28 pt-10 border-t" style="border-color: var(--border-subtle);">
+                        <div class="colossal-footer-name font-display font-extrabold text-center select-none overflow-hidden" style="color: var(--ink-primary);">
+                            SASMITHA<span style="color: var(--accent-sapphire);">.</span>
+                        </div>
+
+                        <div class="mt-8 pt-6 border-t flex flex-col sm:flex-row items-center justify-between gap-4 text-xs" style="border-color: var(--border-subtle); color: var(--ink-muted);">
+                            <div>&copy; 2026 Sasmitha Kariyawasam. All rights reserved.</div>
+                            <div class="flex items-center gap-5">
+                                <span id="footer-theme-label">Deep Sapphire Network</span>
+                                <a href="#top" class="font-medium hover:underline" style="color: var(--ink-primary);">Back to top &uarr;</a>
+                            </div>
+                        </div>
+                    </footer>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- =========================================================
+         SLIDE-OVER PROJECT INSPECTOR DRAWER
+    ========================================================== -->
+    <div id="project-drawer-backdrop" class="fixed inset-0 z-[85] bg-slate-950/65 backdrop-blur-sm flex justify-end" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+        <div id="project-drawer-panel" class="w-full max-w-xl h-full overflow-y-auto border-l p-6 sm:p-9 flex flex-col justify-between" style="background: var(--bg-glass-strong); backdrop-filter: blur(26px); -webkit-backdrop-filter: blur(26px); border-color: var(--border-strong);">
+            <div class="space-y-7">
+                <div class="flex items-center justify-between gap-4 pb-5 border-b" style="border-color: var(--border-subtle);">
+                    <span id="drawer-category" class="text-xs font-medium px-3 py-1 rounded-full" style="background: var(--accent-tint); color: var(--accent-sapphire);">Category</span>
+                    <button id="drawer-close" type="button" class="w-9 h-9 rounded-full border flex items-center justify-center transition-colors hover:border-sky-400" style="border-color: var(--border-subtle); color: var(--ink-primary);" aria-label="Close Project Inspector">
+                        &times;
+                    </button>
+                </div>
+
+                <div id="drawer-art" class="rounded-2xl overflow-hidden aspect-[16/8.5] border" style="border-color: var(--border-subtle);"></div>
+
+                <div>
+                    <h3 id="drawer-title" class="font-display text-2xl sm:text-3xl font-bold tracking-tight" style="color: var(--ink-primary);"></h3>
+                    <div id="drawer-subtitle" class="text-xs sm:text-sm font-medium mt-1.5" style="color: var(--accent-amber);"></div>
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="text-xs font-semibold uppercase tracking-wider" style="color: var(--ink-muted);">Architecture &amp; Scope</h4>
+                    <p id="drawer-overview" class="text-sm leading-relaxed" style="color: var(--ink-secondary);"></p>
+                </div>
+
+                <div class="space-y-2.5">
+                    <h4 class="text-xs font-semibold uppercase tracking-wider" style="color: var(--ink-muted);">Key Highlights</h4>
+                    <ul id="drawer-highlights" class="space-y-2.5 text-sm" style="color: var(--ink-primary);"></ul>
+                </div>
+
+                <div class="space-y-2.5">
+                    <h4 class="text-xs font-semibold uppercase tracking-wider" style="color: var(--ink-muted);">Technologies Used</h4>
+                    <div id="drawer-stack" class="flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+
+            <div class="mt-10 pt-5 border-t flex items-center justify-between gap-4" style="border-color: var(--border-subtle);">
+                <a id="drawer-github" href="https://github.com/sasmithasupul03-creator" target="_blank" rel="noopener noreferrer" class="btn-primary inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-semibold">
+                    <span>View on GitHub</span>
+                    <span aria-hidden="true">&nearr;</span>
+                </a>
+                <button id="drawer-done" type="button" class="px-5 py-2.5 rounded-full text-xs font-medium border transition-colors" style="border-color: var(--border-subtle); color: var(--ink-secondary);">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         SMOOTH TOAST NOTIFICATION (No alert / confirm)
+    ========================================================== -->
+    <div id="toast-banner" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-[95] max-w-sm w-[calc(100%-3rem)] pointer-events-none">
+        <div class="glass-card rounded-2xl px-4 py-3.5 flex items-center gap-3" style="background: var(--bg-glass-strong); border-color: var(--border-strong);">
+            <span class="w-2 h-2 rounded-full shrink-0" style="background: var(--accent-sapphire); box-shadow: 0 0 10px var(--accent-sapphire);"></span>
+            <span id="toast-text" class="text-xs sm:text-sm font-medium" style="color: var(--ink-primary);">Ready.</span>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         PORTFOLIO APPLICATION SCRIPT
+         - Live 60fps 3D Network Terrain & Bokeh Constellation Canvas
+         - Dual Theme Engine (Deep Sapphire Network / Architectural Porcelain)
+         - 0.9s Frosted Curtain, Hero Word Switcher & Synced Photo Upload
+         - Scroll-Illuminated About Me Text
+         - Expandable My Work Experience Cards
+         - Editorial Grid + Draggable 3D Coverflow Projects + Inspector Drawer
+         - Interactive 3D Fan Deck Capabilities
+         - Interactive Credentials & Contact Form with Toast Feedback
+    ========================================================== -->
+    <script>
+        (() => {
+            'use strict';
+
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const root = document.documentElement;
+
+            /* ---------------------------------------------------------
+               0. TOAST & CLIPBOARD HELPERS
+            ---------------------------------------------------------- */
+            let toastTimer = null;
+            function showToast(message) {
+                const banner = document.getElementById('toast-banner');
+                const text = document.getElementById('toast-text');
+                if (!banner || !text) return;
+                text.textContent = message;
+                banner.classList.add('is-visible');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => banner.classList.remove('is-visible'), 3600);
+            }
+
+            function copyToClipboard(str) {
+                try {
+                    const ta = document.createElement('textarea');
+                    ta.value = str;
+                    ta.setAttribute('readonly', '');
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    showToast('Copied ' + str + ' to clipboard.');
+                } catch (_) {
+                    showToast('Email: ' + str);
+                }
+            }
+
+            /* ---------------------------------------------------------
+               1. DUAL THEME SYSTEM (Dark Default + localStorage)
+            ---------------------------------------------------------- */
+            let currentTheme = 'dark';
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const iconMoon = document.getElementById('icon-moon');
+            const iconSun = document.getElementById('icon-sun');
+            const footerThemeLabel = document.getElementById('footer-theme-label');
+
+            function applyTheme(mode, notify = false) {
+                currentTheme = mode === 'light' ? 'light' : 'dark';
+                root.setAttribute('data-theme', currentTheme);
+                try { localStorage.setItem('sasmitha-portfolio-theme', currentTheme); } catch (_) {}
+
+                if (currentTheme === 'light') {
+                    iconMoon?.classList.add('hidden');
+                    iconSun?.classList.remove('hidden');
+                    if (footerThemeLabel) footerThemeLabel.textContent = 'Architectural Porcelain';
+                } else {
+                    iconMoon?.classList.remove('hidden');
+                    iconSun?.classList.add('hidden');
+                    if (footerThemeLabel) footerThemeLabel.textContent = 'Deep Sapphire Network';
+                }
+
+                if (notify) {
+                    showToast(currentTheme === 'light' ? 'Architectural Porcelain light mode enabled.' : 'Deep Sapphire Network dark mode enabled.');
+                }
+            }
+
+            try {
+                const saved = localStorage.getItem('sasmitha-portfolio-theme');
+                applyTheme(saved || 'dark', false);
+            } catch (_) {
+                applyTheme('dark', false);
+            }
+
+            themeToggleBtn?.addEventListener('click', () => {
+                applyTheme(currentTheme === 'dark' ? 'light' : 'dark', true);
+            });
+
+            /* ---------------------------------------------------------
+               2. LIVE 60FPS 3D NETWORK TERRAIN & BOKEH CONSTELLATION CANVAS
+            ---------------------------------------------------------- */
+            const canvas = document.getElementById('network-atmosphere-canvas');
+            const ctx = canvas ? canvas.getContext('2d') : null;
+
+            let cw = window.innerWidth;
+            let ch = window.innerHeight;
+            let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
+            let scrollVel = 0;
+            let lastScrollY = window.scrollY;
+            let animTime = 0;
+
+            const TERRAIN_COLS = 22;
+            const TERRAIN_ROWS = 14;
+            const signalPeaks = new Set(['4-5', '9-4', '14-6', '18-5', '6-8', '12-9', '16-8']);
+
+            const bokehOrbs = [];
+            const constellationNodes = [];
+
+            function initAtmosphere() {
+                bokehOrbs.length = 0;
+                constellationNodes.length = 0;
+
+                const orbCount = cw < 768 ? 18 : 28;
+                for (let i = 0; i < orbCount; i++) {
+                    const depth = 0.25 + Math.random() * 0.85;
+                    bokehOrbs.push({
+                        x: Math.random() * cw,
+                        y: Math.random() * ch,
+                        vx: (Math.random() - 0.5) * 0.22 * depth,
+                        vy: (Math.random() - 0.5) * 0.15 * depth,
+                        r: (14 + Math.random() * 46) * depth,
+                        depth,
+                        isAmber: i % 3 === 0,
+                        phase: Math.random() * Math.PI * 2
+                    });
+                }
+
+                const nodeCount = cw < 768 ? 26 : 44;
+                for (let i = 0; i < nodeCount; i++) {
+                    const depth = 0.35 + Math.random() * 0.65;
+                    constellationNodes.push({
+                        x: Math.random() * cw,
+                        y: Math.random() * ch * 0.82,
+                        vx: (Math.random() - 0.5) * 0.26 * depth,
+                        vy: (Math.random() - 0.5) * 0.18 * depth,
+                        r: 1.4 + Math.random() * 1.8,
+                        depth,
+                        isAmber: i % 4 === 0,
+                        phase: Math.random() * Math.PI * 2
+                    });
+                }
+            }
+
+            function resizeCanvas() {
+                if (!canvas || !ctx) return;
+                cw = window.innerWidth;
+                ch = window.innerHeight;
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                canvas.width = Math.floor(cw * dpr);
+                canvas.height = Math.floor(ch * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                initAtmosphere();
+            }
+
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            window.addEventListener('mousemove', (e) => {
+                pointer.tx = (e.clientX / cw - 0.5) * 2;
+                pointer.ty = (e.clientY / ch - 0.5) * 2;
+            }, { passive: true });
+
+            function renderAtmosphere(dt) {
+                if (!ctx) return;
+                const isDark = currentTheme === 'dark';
+
+                pointer.x += (pointer.tx - pointer.x) * 0.045;
+                pointer.y += (pointer.ty - pointer.y) * 0.045;
+                const currentY = window.scrollY;
+                scrollVel += ((currentY - lastScrollY) * 0.015 - scrollVel) * 0.1;
+                lastScrollY = currentY;
+
+                animTime += dt * (0.00052 + Math.min(Math.abs(scrollVel) * 0.0002, 0.0012));
+
+                // Background gradient
+                const bgGrad = ctx.createLinearGradient(0, 0, 0, ch);
+                if (isDark) {
+                    bgGrad.addColorStop(0, '#050A14');
+                    bgGrad.addColorStop(0.55, '#071122');
+                    bgGrad.addColorStop(1, '#09162B');
+                } else {
+                    bgGrad.addColorStop(0, '#F7F9FC');
+                    bgGrad.addColorStop(0.55, '#F1F6FC');
+                    bgGrad.addColorStop(1, '#EBF2FA');
+                }
+                ctx.fillStyle = bgGrad;
+                ctx.fillRect(0, 0, cw, ch);
+
+                // Soft ambient radial bloom
+                const bloom = ctx.createRadialGradient(
+                    cw * (0.5 + pointer.x * 0.07),
+                    ch * 0.2,
+                    10,
+                    cw * 0.5,
+                    ch * 0.3,
+                    Math.max(cw, ch) * 0.72
+                );
+                if (isDark) {
+                    bloom.addColorStop(0, 'rgba(2, 132, 199, 0.18)');
+                    bloom.addColorStop(0.55, 'rgba(56, 189, 248, 0.05)');
+                    bloom.addColorStop(1, 'rgba(5, 10, 20, 0)');
+                } else {
+                    bloom.addColorStop(0, 'rgba(2, 132, 199, 0.065)');
+                    bloom.addColorStop(0.55, 'rgba(217, 119, 6, 0.03)');
+                    bloom.addColorStop(1, 'rgba(247, 249, 252, 0)');
+                }
+                ctx.fillStyle = bloom;
+                ctx.fillRect(0, 0, cw, ch);
+
+                // Layer 1: 3D Undulating Wireframe Terrain Mesh along Lower Horizon
+                const focal = Math.min(cw, ch) * 0.92;
+                const horizonY = ch * 0.62 + pointer.y * 16;
+                const camShiftX = pointer.x * 62;
+                const gridSpacingX = cw < 768 ? 90 : 112;
+                const gridSpacingZ = 78;
+
+                const projected = [];
+                for (let r = 0; r < TERRAIN_ROWS; r++) {
+                    const rowPts = [];
+                    const z = 190 + r * gridSpacingZ;
+                    for (let c = 0; c < TERRAIN_COLS; c++) {
+                        const worldX = (c - (TERRAIN_COLS - 1) / 2) * gridSpacingX - camShiftX;
+                        const wave =
+                            Math.sin(c * 0.44 + animTime * 1.4) * 28 +
+                            Math.cos(r * 0.52 - animTime * 1.1) * 24 +
+                            Math.sin((c + r) * 0.34 + animTime * 0.85) * 15;
+                        const worldY = 148 + wave;
+
+                        const scale = focal / (focal + z);
+                        rowPts.push({
+                            x: cw * 0.5 + worldX * scale,
+                            y: horizonY + worldY * scale,
+                            scale
+                        });
+                    }
+                    projected.push(rowPts);
+                }
+
+                ctx.lineWidth = isDark ? 0.85 : 0.75;
+                for (let r = 0; r < TERRAIN_ROWS - 1; r++) {
+                    const depthFade = 1 - r / TERRAIN_ROWS;
+                    const alpha = isDark ? (0.06 + depthFade * 0.16) : (0.04 + depthFade * 0.11);
+                    ctx.strokeStyle = isDark
+                        ? `rgba(56, 189, 248, ${alpha.toFixed(3)})`
+                        : `rgba(2, 132, 199, ${alpha.toFixed(3)})`;
+
+                    ctx.beginPath();
+                    for (let c = 0; c < TERRAIN_COLS - 1; c++) {
+                        const p1 = projected[r][c];
+                        const p2 = projected[r][c + 1];
+                        const p3 = projected[r + 1][c];
+                        const p4 = projected[r + 1][c + 1];
+
+                        ctx.moveTo(p1.x, p1.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.lineTo(p4.x, p4.y);
+                        ctx.moveTo(p1.x, p1.y);
+                        ctx.lineTo(p3.x, p3.y);
+                        ctx.moveTo(p2.x, p2.y);
+                        ctx.lineTo(p3.x, p3.y);
+                    }
+                    ctx.stroke();
+                }
+
+                // Subtle vertical light filaments & soft signal arcs on terrain peaks
+                for (let r = 1; r < TERRAIN_ROWS - 2; r++) {
+                    for (let c = 2; c < TERRAIN_COLS - 2; c++) {
+                        const pt = projected[r][c];
+                        const isPeak = signalPeaks.has(`${c}-${r}`);
+
+                        if (isPeak || (c + r) % 4 === 0) {
+                            const alpha = (1 - r / TERRAIN_ROWS) * (isDark ? 0.75 : 0.42);
+                            ctx.fillStyle = isDark
+                                ? `rgba(125, 211, 252, ${alpha.toFixed(3)})`
+                                : `rgba(2, 132, 199, ${alpha.toFixed(3)})`;
+                            ctx.beginPath();
+                            ctx.arc(pt.x, pt.y, isPeak ? 2.1 * pt.scale : 1.3 * pt.scale, 0, Math.PI * 2);
+                            ctx.fill();
+                        }
+
+                        if (isPeak) {
+                            const beamH = (56 + Math.sin(animTime * 2 + c) * 14) * pt.scale;
+                            const beamGrad = ctx.createLinearGradient(pt.x, pt.y, pt.x, pt.y - beamH);
+                            if (isDark) {
+                                beamGrad.addColorStop(0, 'rgba(56, 189, 248, 0.35)');
+                                beamGrad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+                            } else {
+                                beamGrad.addColorStop(0, 'rgba(2, 132, 199, 0.20)');
+                                beamGrad.addColorStop(1, 'rgba(2, 132, 199, 0)');
+                            }
+                            ctx.strokeStyle = beamGrad;
+                            ctx.lineWidth = 1;
+                            ctx.beginPath();
+                            ctx.moveTo(pt.x, pt.y);
+                            ctx.lineTo(pt.x, pt.y - beamH);
+                            ctx.stroke();
+
+                            const pulse = (animTime * 0.9 + c * 0.37) % 1;
+                            const arcAlpha = (1 - pulse) * (isDark ? 0.32 : 0.18);
+                            ctx.strokeStyle = isDark
+                                ? `rgba(56, 189, 248, ${arcAlpha.toFixed(3)})`
+                                : `rgba(2, 132, 199, ${arcAlpha.toFixed(3)})`;
+                            for (let ring = 0; ring < 2; ring++) {
+                                const rad = (6 + ring * 6 + pulse * 8) * pt.scale;
+                                ctx.beginPath();
+                                ctx.arc(pt.x, pt.y - 6 * pt.scale, rad, Math.PI * 1.18, Math.PI * 1.82);
+                                ctx.stroke();
+                            }
+                        }
+                    }
+                }
+
+                // Layer 2: Drifting Sapphire-Cyan & Warm Golden-Amber Bokeh Orbs
+                ctx.save();
+                if (isDark) ctx.globalCompositeOperation = 'lighter';
+
+                for (let i = 0; i < bokehOrbs.length; i++) {
+                    const orb = bokehOrbs[i];
+                    orb.x += orb.vx;
+                    orb.y += orb.vy - scrollVel * orb.depth * 0.38;
+
+                    if (orb.x < -orb.r * 2) orb.x = cw + orb.r * 2;
+                    if (orb.x > cw + orb.r * 2) orb.x = -orb.r * 2;
+                    if (orb.y < -orb.r * 2) orb.y = ch + orb.r * 2;
+                    if (orb.y > ch + orb.r * 2) orb.y = -orb.r * 2;
+
+                    const px = orb.x + pointer.x * 32 * orb.depth;
+                    const py = orb.y + pointer.y * 22 * orb.depth;
+                    const radius = orb.r * (0.88 + Math.sin(animTime * 1.5 + orb.phase) * 0.12);
+
+                    const g = ctx.createRadialGradient(px, py, 0, px, py, radius);
+                    if (isDark) {
+                        if (orb.isAmber) {
+                            g.addColorStop(0, 'rgba(245, 158, 11, 0.22)');
+                            g.addColorStop(0.45, 'rgba(245, 158, 11, 0.08)');
+                            g.addColorStop(1, 'rgba(245, 158, 11, 0)');
+                        } else {
+                            g.addColorStop(0, 'rgba(56, 189, 248, 0.20)');
+                            g.addColorStop(0.45, 'rgba(2, 132, 199, 0.075)');
+                            g.addColorStop(1, 'rgba(2, 132, 199, 0)');
+                        }
+                    } else {
+                        if (orb.isAmber) {
+                            g.addColorStop(0, 'rgba(217, 119, 6, 0.10)');
+                            g.addColorStop(0.55, 'rgba(217, 119, 6, 0.035)');
+                            g.addColorStop(1, 'rgba(217, 119, 6, 0)');
+                        } else {
+                            g.addColorStop(0, 'rgba(2, 132, 199, 0.095)');
+                            g.addColorStop(0.55, 'rgba(56, 189, 248, 0.035)');
+                            g.addColorStop(1, 'rgba(2, 132, 199, 0)');
+                        }
+                    }
+
+                    ctx.fillStyle = g;
+                    ctx.beginPath();
+                    ctx.arc(px, py, radius, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+
+                // Layer 3: Fine Constellation Network Lines & Nodes
+                const maxLinkDist = cw < 768 ? 115 : 155;
+                for (let i = 0; i < constellationNodes.length; i++) {
+                    const n = constellationNodes[i];
+                    n.x += n.vx;
+                    n.y += n.vy - scrollVel * n.depth * 0.22;
+
+                    if (n.x < -30) n.x = cw + 30;
+                    if (n.x > cw + 30) n.x = -30;
+                    if (n.y < -30) n.y = ch * 0.85;
+                    if (n.y > ch * 0.88) n.y = -20;
+
+                    n.rx = n.x + pointer.x * 22 * n.depth;
+                    n.ry = n.y + pointer.y * 16 * n.depth;
+                }
+
+                ctx.lineWidth = 0.7;
+                for (let i = 0; i < constellationNodes.length; i++) {
+                    const a = constellationNodes[i];
+                    for (let j = i + 1; j < constellationNodes.length; j++) {
+                        const b = constellationNodes[j];
+                        const dist = Math.hypot(a.rx - b.rx, a.ry - b.ry);
+                        if (dist < maxLinkDist) {
+                            const opacity = (1 - dist / maxLinkDist) * (isDark ? 0.21 : 0.12);
+                            const warmMix = a.isAmber || b.isAmber;
+                            ctx.strokeStyle = isDark
+                                ? (warmMix ? `rgba(245, 158, 11, ${(opacity * 0.75).toFixed(3)})` : `rgba(125, 211, 252, ${opacity.toFixed(3)})`)
+                                : (warmMix ? `rgba(217, 119, 6, ${(opacity * 0.70).toFixed(3)})` : `rgba(2, 132, 199, ${opacity.toFixed(3)})`);
+                            ctx.beginPath();
+                            ctx.moveTo(a.rx, a.ry);
+                            ctx.lineTo(b.rx, b.ry);
+                            ctx.stroke();
+                        }
+                    }
+                }
+
+                for (let i = 0; i < constellationNodes.length; i++) {
+                    const n = constellationNodes[i];
+                    const twinkle = 0.65 + Math.sin(animTime * 2.1 + n.phase) * 0.35;
+                    ctx.fillStyle = isDark
+                        ? (n.isAmber ? `rgba(245, 158, 11, ${(0.72 * twinkle).toFixed(3)})` : `rgba(186, 230, 253, ${(0.78 * twinkle).toFixed(3)})`)
+                        : (n.isAmber ? `rgba(217, 119, 6, ${(0.45 * twinkle).toFixed(3)})` : `rgba(2, 132, 199, ${(0.45 * twinkle).toFixed(3)})`);
+                    ctx.beginPath();
+                    ctx.arc(n.rx, n.ry, n.r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            let prevTime = performance.now();
+            function loop(now) {
+                const dt = Math.min(now - prevTime, 40);
+                prevTime = now;
+                renderAtmosphere(dt);
+                requestAnimationFrame(loop);
+            }
+
+            if (prefersReducedMotion) {
+                renderAtmosphere(16);
+            } else {
+                requestAnimationFrame(loop);
+            }
+
+            /* ---------------------------------------------------------
+               3. CINEMATIC 0.9s OPENING CURTAIN
+            ---------------------------------------------------------- */
+            const curtainEl = document.getElementById('intro-curtain');
+            const curtainSkip = document.getElementById('curtain-skip');
+            let curtainDone = false;
+
+            function dismissCurtain() {
+                if (curtainDone || !curtainEl) return;
+                curtainDone = true;
+                curtainEl.classList.add('is-dismissed');
+                setTimeout(() => { curtainEl.style.display = 'none'; }, 820);
+            }
+
+            curtainEl?.addEventListener('click', dismissCurtain);
+            curtainSkip?.addEventListener('click', (e) => { e.stopPropagation(); dismissCurtain(); });
+            if (prefersReducedMotion) {
+                dismissCurtain();
+            } else {
+                setTimeout(dismissCurtain, 900);
+            }
+
+            /* ---------------------------------------------------------
+               4. NAVBAR ACTIVE TRACKING & MOBILE DRAWER
+            ---------------------------------------------------------- */
+            const mobileToggle = document.getElementById('mobile-menu-toggle');
+            const mobileDrawer = document.getElementById('mobile-drawer');
+            const openIcon = document.getElementById('mobile-open-icon');
+            const closeIcon = document.getElementById('mobile-close-icon');
+
+            function setMobileMenu(open) {
+                mobileDrawer?.classList.toggle('hidden', !open);
+                openIcon?.classList.toggle('hidden', open);
+                closeIcon?.classList.toggle('hidden', !open);
+                mobileToggle?.setAttribute('aria-expanded', String(open));
+            }
+
+            mobileToggle?.addEventListener('click', () => setMobileMenu(mobileDrawer.classList.contains('hidden')));
+            document.querySelectorAll('.mobile-link').forEach(link => link.addEventListener('click', () => setMobileMenu(false)));
+
+            const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+            const sections = ['about', 'work', 'projects', 'capabilities', 'credentials', 'contact'];
+            if ('IntersectionObserver' in window) {
+                const navObs = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            navLinks.forEach(a => a.classList.toggle('is-active', a.dataset.nav === entry.target.id));
+                        }
+                    });
+                }, { rootMargin: '-32% 0px -58% 0px' });
+                sections.forEach(id => {
+                    const sec = document.getElementById(id);
+                    if (sec) navObs.observe(sec);
+                });
+            }
+
+            /* ---------------------------------------------------------
+               5. HERO WORD SWITCHER, PARALLAX & LIVE PHOTO UPLOAD
+            ---------------------------------------------------------- */
+            const heroHeading = document.getElementById('hero-display-heading');
+            const heroTabs = Array.from(document.querySelectorAll('.hero-word-tab'));
+            let activeHeroWord = 'PORTFOLIO';
+
+            function setHeroWord(word, animate = true) {
+                if (!heroHeading) return;
+                if (!animate || prefersReducedMotion) {
+                    heroHeading.innerHTML = word.split('').map(c => `<span class="hero-char">${c}</span>`).join('');
+                    return;
+                }
+                const oldChars = Array.from(heroHeading.querySelectorAll('.hero-char'));
+                oldChars.forEach((el, idx) => setTimeout(() => el.classList.add('is-exiting'), idx * 18));
+
+                setTimeout(() => {
+                    heroHeading.innerHTML = word.split('').map(c => `<span class="hero-char is-entering">${c}</span>`).join('');
+                    const nextChars = Array.from(heroHeading.querySelectorAll('.hero-char'));
+                    requestAnimationFrame(() => {
+                        nextChars.forEach((el, idx) => setTimeout(() => el.classList.remove('is-entering'), idx * 24));
+                    });
+                }, 200);
+            }
+
+            setHeroWord('PORTFOLIO', false);
+
+            heroTabs.forEach((tab) => {
+                tab.addEventListener('click', () => {
+                    const word = tab.dataset.heroWord;
+                    if (!word || word === activeHeroWord) return;
+                    activeHeroWord = word;
+                    heroTabs.forEach((t) => {
+                        const isActive = t === tab;
+                        t.style.background = isActive ? 'var(--accent-tint)' : 'transparent';
+                        t.style.color = isActive ? 'var(--accent-sapphire)' : 'var(--ink-muted)';
+                    });
+                    setHeroWord(word, true);
+                });
+            });
+
+            // Subtle Mouse Parallax on Hero Portrait Frame
+            const heroParallaxCard = document.getElementById('hero-parallax-card');
+            if (!prefersReducedMotion && heroParallaxCard && window.matchMedia('(pointer: fine)').matches) {
+                window.addEventListener('mousemove', (e) => {
+                    const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+                    const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+                    heroParallaxCard.style.transform = `translate3d(${(nx * -8).toFixed(1)}px, ${(ny * -6).toFixed(1)}px, 0)`;
+                }, { passive: true });
+            }
+
+            // Live Photo Upload (Synced to Hero & About Me)
+            const portraitInput = document.getElementById('portrait-file-input');
+            const heroDefaultArt = document.getElementById('hero-default-art');
+            const heroUploadedImg = document.getElementById('hero-uploaded-img');
+            const aboutDefaultArt = document.getElementById('about-default-art');
+            const aboutUploadedImg = document.getElementById('about-uploaded-img');
+            const portraitResetBtn = document.getElementById('portrait-reset-btn');
+
+            portraitInput?.addEventListener('change', (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                if (!file.type.startsWith('image/')) {
+                    showToast('Please select a valid image file (JPG, PNG, or WebP).');
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const src = ev.target.result;
+                    if (heroUploadedImg && aboutUploadedImg) {
+                        heroUploadedImg.src = src;
+                        aboutUploadedImg.src = src;
+                        heroDefaultArt?.classList.add('hidden');
+                        heroUploadedImg.classList.remove('hidden');
+                        aboutDefaultArt?.classList.add('hidden');
+                        aboutUploadedImg.classList.remove('hidden');
+                        portraitResetBtn?.classList.remove('hidden');
+                        showToast('Photo preview updated in Hero and About Me.');
+                    }
+                };
+                reader.readAsDataURL(file);
+            });
+
+            portraitResetBtn?.addEventListener('click', () => {
+                heroDefaultArt?.classList.remove('hidden');
+                heroUploadedImg?.classList.add('hidden');
+                aboutDefaultArt?.classList.remove('hidden');
+                aboutUploadedImg?.classList.add('hidden');
+                portraitResetBtn.classList.add('hidden');
+                if (portraitInput) portraitInput.value = '';
+                showToast('Restored default editorial portrait.');
+            });
+
+            /* ---------------------------------------------------------
+               6. SCROLL PROGRESS & SCROLL-ILLUMINATED ABOUT ME TEXT
+            ---------------------------------------------------------- */
+            const scrollLine = document.getElementById('scroll-progress-line');
+            const aboutTextEl = document.getElementById('about-illuminated-text');
+            let aboutWords = [];
+
+            if (aboutTextEl) {
+                const words = aboutTextEl.textContent.trim().split(/\s+/);
+                aboutTextEl.innerHTML = words.map(w => `<span class="scroll-word">${w}</span>`).join('');
+                aboutWords = Array.from(aboutTextEl.querySelectorAll('.scroll-word'));
+            }
+
+            let scrollRaf = false;
+            function updateScrollProgress() {
+                scrollRaf = false;
+                const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = maxScroll > 0 ? Math.min(Math.max((window.scrollY / maxScroll) * 100, 0), 100) : 0;
+                if (scrollLine) scrollLine.style.width = pct.toFixed(2) + '%';
+
+                if (!prefersReducedMotion && aboutTextEl && aboutWords.length) {
+                    const rect = aboutTextEl.getBoundingClientRect();
+                    const vh = window.innerHeight;
+                    const startY = vh * 0.85;
+                    const endY = vh * 0.24;
+                    const prog = Math.min(Math.max((startY - rect.top) / (startY - endY + rect.height * 0.35), 0), 1);
+                    const total = aboutWords.length;
+                    for (let i = 0; i < total; i++) {
+                        const local = Math.min(Math.max((prog - i / total) * 8, 0), 1);
+                        aboutWords[i].style.opacity = (0.22 + local * 0.78).toFixed(3);
+                    }
+                }
+            }
+
+            window.addEventListener('scroll', () => {
+                if (!scrollRaf) {
+                    scrollRaf = true;
+                    requestAnimationFrame(updateScrollProgress);
+                }
+            }, { passive: true });
+            updateScrollProgress();
+
+            /* ---------------------------------------------------------
+               7. MY WORK (INTERNSHIP & WORK EXPERIENCE CARDS)
+            ---------------------------------------------------------- */
+            const workExperiences = [
+                {
+                    role: 'Network Engineering Intern',
+                    org: 'Sri Lanka Telecom (SLT) — NPD IT Section, Colombo Fort',
+                    period: 'Jul 2026 – Dec 2026',
+                    badge: 'Enterprise Internship',
+                    summary: 'Hands-on enterprise switch configuration, wireless deployment, structured cabling verification, BOQ reporting, and regional field operations.',
+                    details: [
+                        'Configured Cisco, Huawei, and Dell 24- & 48-port switches, Cudy switches, Aruba access points, and enterprise routers.',
+                        'Deployed VLAN segmentation, 802.1Q trunking, SSHv2 remote management, and MAC-based switch Port Security.',
+                        'Performed structured cabling certification and fault diagnostics using Fluke network testers and prepared Bill of Quantities (BOQ) reports.',
+                        'Completed field assignments across data centers and regional branches including Kurunegala (teleshop & RTOM) and Bandarawela.'
+                    ],
+                    tags: ['Cisco / Huawei / Dell', 'Cudy & Aruba APs', 'VLANs & Port Security', 'Fluke Testing', 'BOQ & Field Sites']
+                },
+                {
+                    role: 'Freelance Network & AI Engineer',
+                    org: 'Fiverr (sasmitha_tech)',
+                    period: 'Jun 2026 – Present',
+                    badge: 'Freelance',
+                    summary: 'Delivering custom enterprise network simulations, full-stack web platforms, and YOLOv8 computer vision solutions for international clients.',
+                    details: [
+                        'Designed and troubleshot multi-branch Cisco Packet Tracer topologies with OSPF, VLANs, NAT/PAT, ACLs, and VoIP.',
+                        'Built responsive full-stack web applications using React, Node.js, Express, and MongoDB.',
+                        'Trained and deployed custom YOLOv8 computer vision models tailored to real-world client datasets.'
+                    ],
+                    tags: ['Cisco Packet Tracer', 'Network Design', 'Full-Stack Web', 'Custom YOLOv8']
+                },
+                {
+                    role: 'Technical Trainer',
+                    org: 'Polgahawatte Garage',
+                    period: 'Prior to May 2026',
+                    badge: 'Technical Instruction',
+                    summary: 'Led practical hands-on technical training, workshop operations, and systematic diagnostic instruction.',
+                    details: [
+                        'Guided trainees through structured diagnostic workflows and safe workshop operations.',
+                        'Developed strong technical communication, troubleshooting discipline, and team mentorship skills.'
+                    ],
+                    tags: ['Technical Training', 'Diagnostics', 'Workshop Operations', 'Mentorship']
+                }
+            ];
+
+            const workListEl = document.getElementById('work-experience-list');
+            if (workListEl) {
+                workListEl.innerHTML = workExperiences.map((w, idx) => `
+                    <article class="work-exp-card glass-card glass-card-hover rounded-[28px] p-6 sm:p-8 cursor-pointer reveal ${idx === 0 ? 'is-expanded' : ''}" data-work-idx="${idx}" tabindex="0" role="button" aria-expanded="${idx === 0 ? 'true' : 'false'}">
+                        <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+                            <div class="space-y-1.5">
+                                <div class="flex flex-wrap items-center gap-2.5">
+                                    <span class="text-xs font-medium px-3 py-1 rounded-full" style="background: var(--accent-tint); color: var(--accent-sapphire);">${w.badge}</span>
+                                    <span class="text-xs font-medium" style="color: var(--ink-muted);">${w.period}</span>
+                                </div>
+                                <h3 class="font-display text-2xl sm:text-[1.7rem] font-bold tracking-tight pt-1" style="color: var(--ink-primary);">
+                                    ${w.role}
+                                </h3>
+                                <div class="text-sm sm:text-[15px] font-medium" style="color: var(--accent-amber);">
+                                    ${w.org}
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-2 text-xs font-medium shrink-0 self-start md:mt-2" style="color: var(--ink-muted);">
+                                <span class="work-toggle-label">${idx === 0 ? 'Hide details' : 'View details'}</span>
+                                <span class="w-8 h-8 rounded-full border flex items-center justify-center" style="border-color: var(--border-subtle); color: var(--ink-primary);">
+                                    <svg class="work-exp-chevron w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                    </svg>
+                                </span>
+                            </div>
+                        </div>
+
+                        <p class="text-sm sm:text-[15px] leading-relaxed mt-4 max-w-3xl" style="color: var(--ink-secondary);">
+                            ${w.summary}
+                        </p>
+
+                        <div class="work-exp-details">
+                            <div class="work-exp-details-inner">
+                                <div class="pt-6 mt-6 border-t space-y-5" style="border-color: var(--border-subtle);">
+                                    <ul class="space-y-2.5 text-sm leading-relaxed" style="color: var(--ink-secondary);">
+                                        ${w.details.map(item => `
+                                            <li class="flex items-start gap-3">
+                                                <span class="mt-2 w-1.5 h-1.5 rounded-full shrink-0" style="background: var(--accent-sapphire);"></span>
+                                                <span>${item}</span>
+                                            </li>
+                                        `).join('')}
+                                    </ul>
+                                    <div class="flex flex-wrap gap-2">
+                                        ${w.tags.map(t => `<span class="text-xs px-3 py-1 rounded-full border" style="background: var(--bg-pill); border-color: var(--border-subtle); color: var(--ink-primary);">${t}</span>`).join('')}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                `).join('');
+
+                workListEl.querySelectorAll('.work-exp-card').forEach((card) => {
+                    const toggle = () => {
+                        const expanded = card.classList.toggle('is-expanded');
+                        card.setAttribute('aria-expanded', String(expanded));
+                        const label = card.querySelector('.work-toggle-label');
+                        if (label) label.textContent = expanded ? 'Hide details' : 'View details';
+                    };
+                    card.addEventListener('click', toggle);
+                    card.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+                    });
+                });
+            }
+
+            /* ---------------------------------------------------------
+               8. MY PROJECTS: EDITORIAL GRID + 3D COVERFLOW + DRAWER
+            ---------------------------------------------------------- */
+            const projectsData = [
+                {
+                    id: 'corporate-voip',
+                    categories: ['networking'],
+                    categoryLabel: 'Networking',
+                    title: 'Corporate-VoIP-PacketTracer',
+                    subtitle: 'Enterprise Voice & Data Network Architecture',
+                    summary: 'Cisco CallManager Express VoIP topology with segmented VLANs, Inter-VLAN routing, SSH, and switch Port Security.',
+                    overview: 'Architected a converged multi-department corporate network in Cisco Packet Tracer integrating IP telephony with isolated departmental data traffic, hardened remote CLI management, and Layer-2 access controls.',
+                    highlights: [
+                        'Provisioned Cisco CallManager Express (CME) with DHCP option 150 and enterprise dial plans.',
+                        'Configured dedicated Voice and Data VLANs with 802.1Q trunking and Router-on-a-Stick Inter-VLAN routing.',
+                        'Hardened infrastructure with SSHv2 management access and MAC-based switch Port Security.'
+                    ],
+                    stack: ['Cisco Packet Tracer', 'CME VoIP', 'VLANs', 'Inter-VLAN Routing', 'SSHv2', 'Port Security'],
+                    artSvg: `
+                        <svg viewBox="0 0 480 260" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                            <defs><linearGradient id="p1g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#050D1E"/><stop offset="55%" stop-color="#123063"/><stop offset="100%" stop-color="#0284C7"/></linearGradient></defs>
+                            <rect width="480" height="260" fill="url(#p1g)"/>
+                            <circle cx="240" cy="130" r="42" fill="none" stroke="rgba(241,245,249,0.55)" stroke-width="1.2"/>
+                            <circle cx="240" cy="130" r="82" fill="none" stroke="rgba(56,189,248,0.42)" stroke-width="1.1" stroke-dasharray="6 5"/>
+                            <circle cx="240" cy="130" r="120" fill="none" stroke="rgba(245,158,11,0.32)" stroke-width="1"/>
+                            <path d="M72 190 Q158 76 240 130 T408 82" fill="none" stroke="#F59E0B" stroke-opacity="0.78" stroke-width="1.5"/>
+                            <circle cx="240" cy="130" r="7" fill="#38BDF8"/><circle cx="158" cy="116" r="4.5" fill="#F1F5F9"/><circle cx="326" cy="118" r="4.5" fill="#F59E0B"/>
+                        </svg>`
+                },
+                {
+                    id: 'defense-central',
+                    categories: ['networking', 'fullstack'],
+                    categoryLabel: 'Networking & Full-Stack',
+                    title: 'Defense Central',
+                    subtitle: 'IoT Network & Security Command Dashboard',
+                    summary: 'Integrated Cisco Packet Tracer IoT sensor network connected to a Node.js, MongoDB, and React.js command platform with JWT & RBAC.',
+                    overview: 'Bridged simulated physical-layer IoT security devices with a centralized web operations console, enabling authenticated real-time monitoring and role-restricted administrative controls.',
+                    highlights: [
+                        'Connected Cisco Packet Tracer IoT security nodes to a live Node.js and MongoDB telemetry backend.',
+                        'Implemented JWT authentication and granular Role-Based Access Control (RBAC) across protected APIs.',
+                        'Built a responsive React.js security command interface for alert inspection and audit tracking.'
+                    ],
+                    stack: ['Cisco Packet Tracer', 'Node.js', 'MongoDB', 'React.js', 'JWT', 'RBAC'],
+                    artSvg: `
+                        <svg viewBox="0 0 480 260" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                            <defs><linearGradient id="p2g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#071126"/><stop offset="52%" stop-color="#1E3A8A"/><stop offset="100%" stop-color="#0F172A"/></linearGradient></defs>
+                            <rect width="480" height="260" fill="url(#p2g)"/>
+                            <polygon points="240,42 318,86 318,174 240,218 162,174 162,86" fill="rgba(56,189,248,0.08)" stroke="#38BDF8" stroke-width="1.5"/>
+                            <polygon points="240,74 290,104 290,156 240,186 190,156 190,104" fill="rgba(245,158,11,0.09)" stroke="#F59E0B" stroke-opacity="0.72" stroke-width="1.2"/>
+                            <line x1="78" y1="130" x2="162" y2="130" stroke="rgba(241,245,249,0.35)"/><line x1="318" y1="130" x2="402" y2="130" stroke="rgba(241,245,249,0.35)"/>
+                            <circle cx="240" cy="130" r="6.5" fill="#F1F5F9"/>
+                        </svg>`
+                },
+                {
+                    id: 'remoteops',
+                    categories: ['networking'],
+                    categoryLabel: 'Systems & Networking',
+                    title: 'RemoteOps_IT24101660',
+                    subtitle: 'Multi-Threaded C TCP Client-Server Platform',
+                    summary: 'Concurrent Linux C TCP monitoring server with pthread client handling and mutex-synchronized audit logging.',
+                    overview: 'Engineered a low-level Linux network monitoring platform in pure C using POSIX TCP sockets to handle simultaneous remote telemetry clients safely without race conditions.',
+                    highlights: [
+                        'Dispatched dedicated POSIX threads (pthreads) per connected TCP client for concurrent telemetry processing.',
+                        'Protected shared audit logs from corruption using mutex-synchronized file writes.',
+                        'Validated clean socket lifecycle handling and stability across Linux environments.'
+                    ],
+                    stack: ['C', 'POSIX TCP Sockets', 'Multi-threading', 'Mutex Logging', 'Linux'],
+                    artSvg: `
+                        <svg viewBox="0 0 480 260" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                            <defs><linearGradient id="p3g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#050B18"/><stop offset="58%" stop-color="#0F254A"/><stop offset="100%" stop-color="#0284C7"/></linearGradient></defs>
+                            <rect width="480" height="260" fill="url(#p3g)"/>
+                            <g stroke="rgba(56,189,248,0.48)" stroke-width="1.3" fill="none">
+                                <path d="M50 76 C145 76 175 130 240 130 C305 130 335 76 430 76"/>
+                                <path d="M50 130 L430 130" stroke="#F59E0B" stroke-opacity="0.72"/>
+                                <path d="M50 184 C145 184 175 130 240 130 C305 130 335 184 430 184"/>
+                            </g>
+                            <circle cx="240" cy="130" r="22" fill="#071329" stroke="#38BDF8" stroke-width="1.7"/>
+                            <circle cx="240" cy="130" r="5.5" fill="#F59E0B"/>
+                        </svg>`
+                },
+                {
+                    id: 'sl-traffic',
+                    categories: ['ai', 'fullstack'],
+                    categoryLabel: 'AI & Full-Stack',
+                    title: 'sl-traffic-system',
+                    subtitle: 'Sri Lankan Traffic Violation & License Plate OCR',
+                    summary: 'Real-time violation detection and license plate OCR monitoring system powered by Python, YOLOv8, and the MERN stack.',
+                    overview: 'Built an end-to-end computer vision and web platform designed to detect Sri Lankan traffic violations, extract local license plate characters via OCR, and surface evidence in a React dashboard.',
+                    highlights: [
+                        'Trained and integrated YOLOv8 detection with automated license plate OCR extraction in Python.',
+                        'Developed Node.js and Express REST APIs persisting structured incident records in MongoDB.',
+                        'Crafted a clean React operator interface for live violation review and plate search.'
+                    ],
+                    stack: ['Python', 'YOLOv8', 'OCR', 'Node.js', 'Express', 'MongoDB', 'React'],
+                    artSvg: `
+                        <svg viewBox="0 0 480 260" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="p4g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#061024"/><stop offset="60%" stop-color="#0E2954"/><stop offset="100%" stop-color="#1E3A8A"/></linearGradient>
+                                <radialGradient id="p4o" cx="74%" cy="32%" r="44%"><stop offset="0%" stop-color="#F59E0B" stop-opacity="0.52"/><stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/></radialGradient>
+                            </defs>
+                            <rect width="480" height="260" fill="url(#p4g)"/><rect width="480" height="260" fill="url(#p4o)"/>
+                            <rect x="104" y="72" width="272" height="116" rx="16" fill="none" stroke="rgba(241,245,249,0.24)"/>
+                            <path d="M130 104 H156 M130 104 V130 M350 104 H324 M350 104 V130 M130 156 H156 M130 156 V130 M350 156 H324 M350 156 V130" stroke="#38BDF8" stroke-width="2" fill="none"/>
+                            <line x1="132" y1="130" x2="348" y2="130" stroke="#F59E0B" stroke-opacity="0.72" stroke-width="1.3" stroke-dasharray="5 5"/>
+                            <circle cx="240" cy="130" r="15" fill="none" stroke="#F1F5F9" stroke-opacity="0.72" stroke-width="1.3"/>
+                            <circle cx="240" cy="130" r="4" fill="#F59E0B"/>
+                        </svg>`
+                },
+                {
+                    id: 'elephant-guardian',
+                    categories: ['ai'],
+                    categoryLabel: 'AI & Vision',
+                    title: 'Elephant Guardian AI',
+                    subtitle: 'AIoT Wildlife Detection & Instant Alert Platform',
+                    summary: 'Independently built custom YOLOv8 wildlife detection system trained on 1,971 images with Streamlit dashboard and Telegram Bot alerts.',
+                    overview: 'Designed and trained an independent AIoT wildlife monitoring pipeline to help mitigate human-elephant conflict by delivering instant mobile alerts whenever elephants are detected in monitored feeds.',
+                    highlights: [
+                        'Curated and trained a custom YOLOv8 model across 1,971 annotated wildlife images.',
+                        'Built an interactive Streamlit command dashboard for live feed inspection and confidence metrics.',
+                        'Integrated automated Telegram Bot API notifications for real-time field alerting.'
+                    ],
+                    stack: ['Python', 'YOLOv8 (1,971 images)', 'Streamlit', 'Telegram Bot API', 'AIoT'],
+                    artSvg: `
+                        <svg viewBox="0 0 480 260" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                            <defs><linearGradient id="p5g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#071324"/><stop offset="52%" stop-color="#143359"/><stop offset="100%" stop-color="#92400E"/></linearGradient></defs>
+                            <rect width="480" height="260" fill="url(#p5g)"/>
+                            <circle cx="240" cy="136" r="96" fill="rgba(245,158,11,0.14)"/>
+                            <path d="M64 204 Q165 104 240 144 T416 96" fill="none" stroke="#F59E0B" stroke-width="1.5"/>
+                            <path d="M64 220 Q175 134 250 164 T416 126" fill="none" stroke="#38BDF8" stroke-opacity="0.72" stroke-width="1.2"/>
+                            <circle cx="240" cy="144" r="13" fill="none" stroke="#F1F5F9" stroke-width="1.4"/>
+                            <circle cx="240" cy="144" r="4" fill="#F59E0B"/>
+                        </svg>`
+                },
+                {
+                    id: 'travelo',
+                    categories: ['fullstack'],
+                    categoryLabel: 'Full-Stack',
+                    title: 'TraveloApplication',
+                    subtitle: 'Tourism Itinerary & Package Management System',
+                    summary: 'Independently engineered full-stack travel management platform built with Java Spring Boot and Hibernate ORM.',
+                    overview: 'Architected a clean, modular Java web application for organizing tourism itineraries, travel packages, and customer bookings with structured relational persistence.',
+                    highlights: [
+                        'Designed layered Spring Boot controllers, service abstractions, and Hibernate ORM entity mappings.',
+                        'Implemented complete CRUD management for travel packages, schedules, and customer records.',
+                        'Built clean, maintainable views for smooth operational administration.'
+                    ],
+                    stack: ['Java', 'Spring Boot', 'Hibernate', 'Relational SQL', 'Full-Stack Web'],
+                    artSvg: `
+                        <svg viewBox="0 0 480 260" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                            <defs><linearGradient id="p6g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#081226"/><stop offset="55%" stop-color="#1D4ED8"/><stop offset="100%" stop-color="#0EA5E9"/></linearGradient></defs>
+                            <rect width="480" height="260" fill="url(#p6g)"/>
+                            <ellipse cx="240" cy="130" rx="140" ry="56" fill="none" stroke="rgba(241,245,249,0.45)" stroke-width="1.2" transform="rotate(-14 240 130)"/>
+                            <ellipse cx="240" cy="130" rx="140" ry="56" fill="none" stroke="rgba(245,158,11,0.58)" stroke-width="1.2" transform="rotate(14 240 130)"/>
+                            <circle cx="240" cy="130" r="9" fill="#F1F5F9"/>
+                        </svg>`
+                }
+            ];
+
+            const gridViewEl = document.getElementById('projects-grid-view');
+            const cfViewEl = document.getElementById('projects-coverflow-view');
+            const cfStageEl = document.getElementById('coverflow-stage');
+            const cfCounterEl = document.getElementById('cf-counter');
+            const viewGridBtn = document.getElementById('view-grid-btn');
+            const viewCfBtn = document.getElementById('view-coverflow-btn');
+            const filterBtns = Array.from(document.querySelectorAll('.project-filter-btn'));
+
+            let activeProjectFilter = 'all';
+            let activeProjectView = 'grid';
+            let cfIndex = 0;
+
+            function getFilteredProjects() {
+                if (activeProjectFilter === 'all') return projectsData;
+                return projectsData.filter(p => p.categories.includes(activeProjectFilter));
+            }
+
+            function renderProjectGrid() {
+                if (!gridViewEl) return;
+                const list = getFilteredProjects();
+                gridViewEl.innerHTML = list.map((p) => `
+                    <article class="project-card glass-card rounded-[26px] overflow-hidden flex flex-col cursor-pointer" data-project-id="${p.id}" tabindex="0" role="button" aria-label="Inspect ${p.title}">
+                        <div class="project-card-art aspect-[16/9.2] overflow-hidden border-b" style="border-color: var(--border-subtle);">
+                            ${p.artSvg}
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between gap-5">
+                            <div>
+                                <div class="text-xs font-medium" style="color: var(--accent-sapphire);">${p.categoryLabel}</div>
+                                <h3 class="font-display text-xl font-bold tracking-tight mt-1.5" style="color: var(--ink-primary);">${p.title}</h3>
+                                <p class="text-sm leading-relaxed mt-2" style="color: var(--ink-secondary);">${p.summary}</p>
+                            </div>
+                            <div class="pt-4 border-t flex items-center justify-between gap-2" style="border-color: var(--border-subtle);">
+                                <div class="flex flex-wrap gap-1.5">
+                                    ${p.stack.slice(0, 2).map(s => `<span class="text-[11px] px-2.5 py-1 rounded-full border" style="background: var(--bg-pill); border-color: var(--border-subtle); color: var(--ink-secondary);">${s}</span>`).join('')}
+                                </div>
+                                <span class="text-xs font-semibold shrink-0" style="color: var(--ink-primary);">Inspect &rarr;</span>
+                            </div>
+                        </div>
+                    </article>
+                `).join('');
+
+                gridViewEl.querySelectorAll('.project-card').forEach((card) => {
+                    const open = () => openProjectDrawer(card.dataset.projectId);
+                    card.addEventListener('click', open);
+                    card.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+                    });
+                });
+            }
+
+            function renderProjectCoverflow() {
+                if (!cfStageEl) return;
+                const list = getFilteredProjects();
+                if (cfIndex >= list.length) cfIndex = 0;
+
+                cfStageEl.innerHTML = list.map((p, idx) => `
+                    <div class="coverflow-card glass-card overflow-hidden flex flex-col justify-between" data-cf-idx="${idx}" data-project-id="${p.id}" style="background: var(--bg-glass-strong);">
+                        <div class="h-44 overflow-hidden border-b relative" style="border-color: var(--border-subtle);">
+                            ${p.artSvg}
+                            <span class="absolute top-3 left-3 text-[11px] font-medium px-2.5 py-1 rounded-full backdrop-blur-md" style="background: rgba(5, 10, 20, 0.72); color: #F1F5F9; border: 1px solid rgba(148,163,184,0.25);">
+                                ${p.categoryLabel}
+                            </span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-display text-xl font-bold leading-snug" style="color: var(--ink-primary);">${p.title}</h3>
+                                <p class="text-xs sm:text-sm leading-relaxed mt-2 line-clamp-3" style="color: var(--ink-secondary);">${p.summary}</p>
+                            </div>
+                            <div class="pt-3 flex items-center justify-between text-xs font-semibold" style="color: var(--accent-sapphire);">
+                                <span>Click centered card to inspect</span>
+                                <span>&rarr;</span>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+
+                cfStageEl.querySelectorAll('.coverflow-card').forEach((card) => {
+                    card.addEventListener('click', () => {
+                        const idx = Number(card.dataset.cfIdx);
+                        if (idx === cfIndex) {
+                            openProjectDrawer(card.dataset.projectId);
+                        } else {
+                            cfIndex = idx;
+                            positionCoverflow();
+                        }
+                    });
+                });
+
+                positionCoverflow();
+            }
+
+            function positionCoverflow() {
+                if (!cfStageEl) return;
+                const cards = Array.from(cfStageEl.querySelectorAll('.coverflow-card'));
+                const total = cards.length;
+                if (!total) return;
+
+                const stepX = window.innerWidth < 640 ? 185 : 275;
+                cards.forEach((card, i) => {
+                    let diff = i - cfIndex;
+                    if (total > 2) {
+                        if (diff > total / 2) diff -= total;
+                        if (diff < -total / 2) diff += total;
+                    }
+                    const abs = Math.abs(diff);
+                    const tx = diff * stepX;
+                    const tz = -abs * 145;
+                    const rotY = diff * -24;
+                    const scale = Math.max(0.72, 1 - abs * 0.13);
+                    const blur = abs === 0 ? 0 : Math.min(abs * 3, 6.5);
+                    const opacity = abs > 2 ? 0 : Math.max(0.32, 1 - abs * 0.28);
+
+                    card.style.transform = `translate(-50%, -50%) translate3d(${tx}px, 0, ${tz}px) rotateY(${rotY}deg) scale(${scale})`;
+                    card.style.filter = `blur(${blur}px)`;
+                    card.style.opacity = String(opacity);
+                    card.style.zIndex = String(20 - abs);
+                    card.style.borderColor = abs === 0 ? 'var(--accent-sapphire)' : 'var(--border-subtle)';
+                });
+
+                if (cfCounterEl) {
+                    cfCounterEl.textContent = `0${cfIndex + 1} / 0${total}`;
+                }
+            }
+
+            function stepCoverflow(dir) {
+                const total = getFilteredProjects().length;
+                if (!total) return;
+                cfIndex = (cfIndex + dir + total) % total;
+                positionCoverflow();
+            }
+
+            function refreshProjects() {
+                renderProjectGrid();
+                renderProjectCoverflow();
+            }
+
+            function setProjectView(mode) {
+                activeProjectView = mode;
+                const isGrid = mode === 'grid';
+                gridViewEl?.classList.toggle('hidden', !isGrid);
+                cfViewEl?.classList.toggle('hidden', isGrid);
+
+                if (viewGridBtn && viewCfBtn) {
+                    viewGridBtn.style.background = isGrid ? 'var(--accent-sapphire-deep)' : 'transparent';
+                    viewGridBtn.style.color = isGrid ? '#FFFFFF' : 'var(--ink-secondary)';
+                    viewCfBtn.style.background = !isGrid ? 'var(--accent-sapphire-deep)' : 'transparent';
+                    viewCfBtn.style.color = !isGrid ? '#FFFFFF' : 'var(--ink-secondary)';
+                }
+                if (!isGrid) positionCoverflow();
+            }
+
+            viewGridBtn?.addEventListener('click', () => setProjectView('grid'));
+            viewCfBtn?.addEventListener('click', () => setProjectView('coverflow'));
+
+            filterBtns.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    activeProjectFilter = btn.dataset.projectFilter;
+                    cfIndex = 0;
+                    filterBtns.forEach((b) => {
+                        const active = b === btn;
+                        b.style.background = active ? 'var(--accent-tint)' : 'var(--bg-glass)';
+                        b.style.color = active ? 'var(--accent-sapphire)' : 'var(--ink-secondary)';
+                        b.style.borderColor = active ? 'var(--accent-sapphire)' : 'var(--border-subtle)';
+                    });
+                    refreshProjects();
+                });
+            });
+
+            document.getElementById('cf-prev')?.addEventListener('click', () => stepCoverflow(-1));
+            document.getElementById('cf-next')?.addEventListener('click', () => stepCoverflow(1));
+
+            cfStageEl?.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowLeft') { e.preventDefault(); stepCoverflow(-1); }
+                if (e.key === 'ArrowRight') { e.preventDefault(); stepCoverflow(1); }
+            });
+
+            let cfDragStartX = null;
+            cfStageEl?.addEventListener('pointerdown', (e) => { cfDragStartX = e.clientX; });
+            cfStageEl?.addEventListener('pointerup', (e) => {
+                if (cfDragStartX === null) return;
+                const dx = e.clientX - cfDragStartX;
+                if (Math.abs(dx) > 40) stepCoverflow(dx < 0 ? 1 : -1);
+                cfDragStartX = null;
+            });
+
+            refreshProjects();
+            window.addEventListener('resize', () => {
+                if (activeProjectView === 'coverflow') positionCoverflow();
+            });
+
+            // Slide-over Project Inspector Drawer
+            const drawerBackdrop = document.getElementById('project-drawer-backdrop');
+            function openProjectDrawer(id) {
+                const item = projectsData.find(p => p.id === id);
+                if (!item || !drawerBackdrop) return;
+                document.getElementById('drawer-category').textContent = item.categoryLabel;
+                document.getElementById('drawer-art').innerHTML = item.artSvg;
+                document.getElementById('drawer-title').textContent = item.title;
+                document.getElementById('drawer-subtitle').textContent = item.subtitle;
+                document.getElementById('drawer-overview').textContent = item.overview;
+                document.getElementById('drawer-highlights').innerHTML = item.highlights.map(h =>
+                    `<li class="flex items-start gap-3"><span class="mt-2 w-1.5 h-1.5 rounded-full shrink-0" style="background: var(--accent-sapphire);"></span><span>${h}</span></li>`
+                ).join('');
+                document.getElementById('drawer-stack').innerHTML = item.stack.map(s =>
+                    `<span class="text-xs px-3 py-1 rounded-full border" style="background: var(--bg-pill); border-color: var(--border-subtle); color: var(--ink-secondary);">${s}</span>`
+                ).join('');
+
+                drawerBackdrop.classList.add('is-open');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeProjectDrawer() {
+                drawerBackdrop?.classList.remove('is-open');
+                document.body.style.overflow = '';
+            }
+
+            document.getElementById('drawer-close')?.addEventListener('click', closeProjectDrawer);
+            document.getElementById('drawer-done')?.addEventListener('click', closeProjectDrawer);
+            drawerBackdrop?.addEventListener('click', (e) => { if (e.target === drawerBackdrop) closeProjectDrawer(); });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && drawerBackdrop?.classList.contains('is-open')) closeProjectDrawer();
+            });
+
+            /* ---------------------------------------------------------
+               9. CAPABILITIES: INTERACTIVE 3D FAN DECK (4 DISCIPLINES)
+            ---------------------------------------------------------- */
+            const fanDisciplines = [
+                {
+                    num: '01',
+                    title: 'Enterprise Switching & Routing',
+                    badge: 'Core Infrastructure',
+                    accent: '#38BDF8',
+                    desc: 'Multi-vendor switch provisioning, Layer-2/Layer-3 campus architecture, wireless access point deployments, and physical structured cabling diagnostics.',
+                    tags: ['Cisco', 'Huawei', 'Dell', 'Cudy', 'Aruba APs', 'VLANs', 'OSPF', 'STP', 'NAT/PAT', 'ACLs', 'Fluke Testing']
+                },
+                {
+                    num: '02',
+                    title: 'Network Security & Firewalls',
+                    badge: 'Perimeter & Access Defense',
+                    accent: '#F59E0B',
+                    desc: 'Operational firewall administration, enterprise security fabric principles, encrypted remote management, and Layer-2 switchport hardening.',
+                    tags: ['FortiGate 7.6', 'Fortinet NSE 3', 'SSH Hardening', 'MAC Port Security', 'BPDU Guard']
+                },
+                {
+                    num: '03',
+                    title: 'Linux & Systems',
+                    badge: 'OS & Low-Level Networking',
+                    accent: '#38BDF8',
+                    desc: 'Multi-distribution Linux server administration, containerized workflows, and concurrent POSIX TCP socket engineering in C.',
+                    tags: ['Ubuntu', 'CentOS', 'Fedora', 'C Socket Programming', 'Docker']
+                },
+                {
+                    num: '04',
+                    title: 'AI & Full-Stack Engineering',
+                    badge: 'Intelligent Applications',
+                    accent: '#F59E0B',
+                    desc: 'End-to-end computer vision pipelines, real-time OCR and object detection, operational web dashboards, and enterprise Java backends.',
+                    tags: ['Python', 'YOLOv8', 'Node.js', 'React', 'MongoDB', 'Java Spring Boot']
+                }
+            ];
+
+            const fanStage = document.getElementById('fan-deck-stage');
+            let fanIndex = 0;
+
+            function renderFanDeck() {
+                if (!fanStage) return;
+                fanStage.innerHTML = fanDisciplines.map((d, i) => `
+                    <div class="fan-card glass-card p-6 flex flex-col justify-between" data-fan-idx="${i}" tabindex="0" role="button" aria-label="${d.title}">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold" style="color: ${d.accent};">${d.num}</span>
+                            <span class="w-2.5 h-2.5 rounded-full" style="background: ${d.accent}; box-shadow: 0 0 12px ${d.accent};"></span>
+                        </div>
+                        <div class="my-auto py-4">
+                            <div class="w-12 h-12 rounded-2xl mb-5 flex items-center justify-center border" style="background: var(--bg-pill); border-color: var(--border-subtle);">
+                                <svg viewBox="0 0 36 36" class="w-6 h-6" fill="none">
+                                    <circle cx="18" cy="18" r="12" stroke="${d.accent}" stroke-width="1.5" stroke-dasharray="4 3"/>
+                                    <circle cx="18" cy="18" r="4" fill="${d.accent}"/>
+                                </svg>
+                            </div>
+                            <div class="text-[11px] font-medium uppercase tracking-wider" style="color: var(--ink-muted);">${d.badge}</div>
+                            <h3 class="font-display text-xl font-bold mt-1.5 leading-snug" style="color: var(--ink-primary);">${d.title}</h3>
+                        </div>
+                        <div class="pt-3 border-t text-xs truncate" style="border-color: var(--border-subtle); color: var(--ink-secondary);">
+                            ${d.tags.slice(0, 3).join(' · ')}
+                        </div>
+                    </div>
+                `).join('');
+
+                fanStage.querySelectorAll('.fan-card').forEach((card) => {
+                    const idx = Number(card.dataset.fanIdx);
+                    card.addEventListener('click', () => {
+                        fanIndex = idx;
+                        positionFanDeck();
+                    });
+                    card.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            fanIndex = idx;
+                            positionFanDeck();
+                        }
+                    });
+                });
+
+                positionFanDeck();
+            }
+
+            function positionFanDeck() {
+                if (!fanStage) return;
+                const cards = Array.from(fanStage.querySelectorAll('.fan-card'));
+                const isMobile = window.innerWidth < 640;
+                const spreadX = isMobile ? 68 : 148;
+
+                cards.forEach((el, idx) => {
+                    const item = fanDisciplines[idx];
+                    const offset = idx - fanIndex;
+                    const abs = Math.abs(offset);
+
+                    const tx = offset * spreadX;
+                    const ty = abs * abs * (isMobile ? 10 : 14) + (idx === fanIndex ? -14 : 8);
+                    const rot = offset * (isMobile ? 8 : 10);
+                    const scale = idx === fanIndex ? 1.06 : Math.max(0.84, 1 - abs * 0.07);
+
+                    el.style.transform = `translate3d(${tx}px, ${ty}px, ${idx === fanIndex ? 45 : -abs * 32}px) rotateZ(${rot}deg) scale(${scale})`;
+                    el.style.zIndex = String(30 - abs);
+                    el.style.opacity = idx === fanIndex ? '1' : String(Math.max(0.58, 0.92 - abs * 0.14));
+                    el.style.borderColor = idx === fanIndex ? item.accent : 'var(--border-subtle)';
+                    el.style.boxShadow = idx === fanIndex
+                        ? `0 26px 64px -18px rgba(2, 6, 23, 0.72), 0 0 32px -10px ${item.accent}55`
+                        : 'var(--shadow-glass)';
+                });
+
+                const active = fanDisciplines[fanIndex];
+                if (active) {
+                    document.getElementById('fan-detail-title').textContent = active.title;
+                    document.getElementById('fan-detail-badge').textContent = active.badge;
+                    document.getElementById('fan-detail-desc').textContent = active.desc;
+                    document.getElementById('fan-detail-tags').innerHTML = active.tags.map(t =>
+                        `<span class="text-xs px-3.5 py-1.5 rounded-full border" style="background: var(--bg-pill); border-color: var(--border-subtle); color: var(--ink-primary);">${t}</span>`
+                    ).join('');
+                }
+            }
+
+            document.getElementById('fan-prev')?.addEventListener('click', () => {
+                fanIndex = (fanIndex - 1 + fanDisciplines.length) % fanDisciplines.length;
+                positionFanDeck();
+            });
+            document.getElementById('fan-next')?.addEventListener('click', () => {
+                fanIndex = (fanIndex + 1) % fanDisciplines.length;
+                positionFanDeck();
+            });
+
+            renderFanDeck();
+            window.addEventListener('resize', positionFanDeck);
+
+            /* ---------------------------------------------------------
+               10. CREDENTIALS INTERACTIVE EDITORIAL ROWS
+            ---------------------------------------------------------- */
+            const credentials = [
+                {
+                    title: 'FortiGate 7.6 Operator Self-Paced',
+                    issuer: 'Fortinet Training Institute',
+                    date: 'Sep 2026',
+                    detail: 'Operational proficiency in FortiOS 7.6 firewall policies, NAT configuration, traffic inspection, and enterprise network perimeter defense.'
+                },
+                {
+                    title: 'NSE 3 Certified in Cybersecurity',
+                    issuer: 'Fortinet Training Institute',
+                    date: '2026',
+                    detail: 'Verified foundation in the Fortinet Security Fabric, enterprise threat landscapes, and integrated network defense architectures.'
+                },
+                {
+                    title: 'BSc (Hons) in IT — Computer Systems & Network Engineering (CSNE)',
+                    issuer: 'SLIIT Malabe Campus',
+                    date: '3rd Year Undergraduate',
+                    detail: 'Specialized undergraduate degree covering enterprise routing & switching, Advanced Network Engineering, Linux administration, and C network programming.'
+                },
+                {
+                    title: 'Server-Side Web Programming',
+                    issuer: 'Open Learning Platform, University of Moratuwa',
+                    date: 'Dec 2025',
+                    detail: 'Backend application architecture, REST API development, server-side database integration, and secure web engineering fundamentals.'
+                },
+                {
+                    title: 'Linux & DevOps Training',
+                    issuer: 'WSO2 & Google Cloud Arcade',
+                    date: 'Ongoing',
+                    detail: 'Practical cloud-native, Linux system administration, and modern DevOps workflow exercises.'
+                }
+            ];
+
+            const credListEl = document.getElementById('credentials-list');
+            if (credListEl) {
+                credListEl.innerHTML = credentials.map((c) => `
+                    <div class="cred-row py-6 px-3 sm:px-5 cursor-pointer" tabindex="0" role="button">
+                        <div class="grid grid-cols-12 items-baseline gap-2 sm:gap-4">
+                            <div class="col-span-12 md:col-span-5 font-display text-base sm:text-lg font-bold" style="color: var(--ink-primary);">
+                                ${c.title}
+                            </div>
+                            <div class="col-span-8 md:col-span-5 text-sm" style="color: var(--ink-secondary);">
+                                ${c.issuer}
+                            </div>
+                            <div class="col-span-4 md:col-span-2 text-right text-xs font-medium" style="color: var(--accent-sapphire);">
+                                ${c.date}
+                            </div>
+                        </div>
+                        <div class="cred-extra">
+                            <div class="cred-extra-inner">
+                                <p class="text-xs sm:text-sm leading-relaxed pt-3 max-w-3xl" style="color: var(--ink-muted);">
+                                    ${c.detail}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+
+                credListEl.querySelectorAll('.cred-row').forEach((row) => {
+                    const toggle = () => row.classList.toggle('is-expanded');
+                    row.addEventListener('click', toggle);
+                    row.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+                    });
+                });
+            }
+
+            /* ---------------------------------------------------------
+               11. CONTACT COPY EMAIL, FORM & SCROLL REVEALS
+            ---------------------------------------------------------- */
+            document.getElementById('copy-email-btn')?.addEventListener('click', () => {
+                copyToClipboard('sasmithasupul03@gmail.com');
+            });
+
+            const contactForm = document.getElementById('contact-form');
+            contactForm?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('cf-name').value.trim();
+                const email = document.getElementById('cf-email').value.trim();
+                const message = document.getElementById('cf-message').value.trim();
+
+                if (!name || !email || !message) {
+                    showToast('Please fill out your name, email, and message.');
+                    return;
+                }
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                    showToast('Please enter a valid email address.');
+                    return;
+                }
+
+                showToast('Thank you, ' + name + ' — your message has been received.');
+                contactForm.reset();
+            });
+
+            const revealEls = document.querySelectorAll('.reveal');
+            if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+                const revObs = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            revObs.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12 });
+                revealEls.forEach(el => revObs.observe(el));
+            } else {
+                revealEls.forEach(el => el.classList.add('is-visible'));
+            }
+        })();
+    </script>
+</body>
+</html>
